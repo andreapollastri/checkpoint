@@ -25,7 +25,7 @@ function family_products(): array
 {
     return [
         ['id' => 'cipi', 'name' => 'Cipi', 'url' => 'https://cipi.sh/', 'color' => '#5b6b52', 'tile' => '#F2F4F1', 'tagline' => 'The self-hosted deploy platform for Laravel and PHP'],
-        ['id' => 'studio', 'name' => 'Studio', 'url' => 'https://studio.web.ap.it/', 'color' => '#a3e635', 'tile' => '#111a08', 'tagline' => 'Claude Code for your Laravel team, on your server'],
+        ['id' => 'studio', 'name' => 'Studio', 'url' => 'https://studio.web.ap.it/', 'color' => '#a3e635', 'tile' => '#111a08', 'tagline' => 'Your whole studio on one server'],
         ['id' => 'larapilot', 'name' => 'Larapilot', 'url' => 'https://larapilot.web.ap.it/', 'color' => '#fde047', 'tile' => '#0a0a0a', 'tagline' => 'From an idea to tested code, spec-driven with AI'],
         ['id' => 'hackly', 'name' => 'Hackly', 'url' => 'https://hackly.web.ap.it/', 'color' => '#d946ef', 'tile' => '#151820', 'tagline' => 'Scan your domains and code, triage, prove it'],
         ['id' => 'checkpoint', 'name' => 'Checkpoint', 'url' => 'https://checkpoint.web.ap.it/', 'color' => '#c41e3a', 'tile' => '#14181f', 'tagline' => 'A Laravel security scanner in one Artisan command'],
