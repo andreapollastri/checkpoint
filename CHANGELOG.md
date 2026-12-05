@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-05
+
+Documentation only: the checks and the commands are unchanged.
+
+### Documentation
+
+- **[checkpoint.web.ap.it](https://checkpoint.web.ap.it/)** rebuilt from the README and this changelog, like the other sites of the family: light and dark, search (⌘K), a docs sidebar and a table of contents, `llms.txt`, a sitemap and social cards.
+- A home page with a scan replayed in the terminal, the thirty-three checks, CI/CD, configuration, a quickstart player and the questions people ask; the old one-page anchors (`#install`, `#doc-ci`…) lead to their new pages.
+- The footer scrolls through the family of products.
+- README: a *Limitations* section and the link to the site.
+
 ## [1.3.0] - 2026-11-19
 
 ### Added
@@ -253,7 +264,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Hardened Hardcoded Secrets detection before the first tagged release
 
-[Unreleased]: https://github.com/andreapollastri/checkpoint/compare/1.2.1...HEAD
+[Unreleased]: https://github.com/andreapollastri/checkpoint/compare/1.3.1...HEAD
+[1.3.1]: https://github.com/andreapollastri/checkpoint/compare/1.3.0...1.3.1
+[1.3.0]: https://github.com/andreapollastri/checkpoint/compare/1.2.1...1.3.0
 [1.2.1]: https://github.com/andreapollastri/checkpoint/compare/1.2.0...1.2.1
 [1.2.0]: https://github.com/andreapollastri/checkpoint/compare/1.1.8...1.2.0
 [1.1.8]: https://github.com/andreapollastri/checkpoint/compare/1.1.7...1.1.8
