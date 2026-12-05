@@ -464,95 +464,103 @@
 })();
 
 // ---------------------------------------------------------------- the family (footer)
-// The projects scroll by themselves, slowly, in a loop; hovering, focusing, touching or the pause button
-// stops them, and so does a preference for reduced motion. Arrows, drag and the keyboard move by a card.
+// One product at a time on the stage. It moves on when the bar under the selected tab is full (a CSS animation, so
+// hovering, keyboard focus, the pause button and a band out of view simply hold it); with reduced motion it waits.
+// The arrows, the tabs (and their arrow keys, Home and End) and a swipe on the stage choose.
 (function () {
   var band = document.querySelector('[data-family]');
   if (!band) return;
 
-  var viewport = band.querySelector('.family-viewport');
-  var track = band.querySelector('[data-family-track]');
+  var tabs = Array.prototype.slice.call(band.querySelectorAll('[role="tab"]'));
+  var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+  var stage = band.querySelector('[data-family-stage]');
+  var tablist = band.querySelector('[role="tablist"]');
   var play = band.querySelector('[data-family-play]');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var index = Math.max(0, tabs.findIndex(function (tab) { return tab.getAttribute('aria-selected') === 'true'; }));
 
-  // A copy of the cards after the originals makes the loop seamless; screen readers see the originals only.
-  var originals = Array.prototype.slice.call(track.children);
-  originals.forEach(function (card) {
-    var copy = card.cloneNode(true);
-    copy.setAttribute('aria-hidden', 'true');
-    copy.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-    track.appendChild(copy);
-  });
+  function select(next, options) {
+    options = options || {};
+    next = (next + tabs.length) % tabs.length;
+    if (next === index && !options.force) return;
+    var forward = options.dir ? options.dir > 0 : next > index;
+    band.style.setProperty('--family-dir', forward ? '1' : '-1');
 
-  var paused = reduced, hovering = false, dragging = false, last = 0, speed = 0.035, carry = 0;
-  var half = function () { return track.scrollWidth / 2; };
-  var step = function () { var card = originals[0]; return card ? card.getBoundingClientRect().width + 16 : 260; };
-
-  // Start with the current site in view.
-  var here = track.querySelector('.is-here');
-  if (here) viewport.scrollLeft = Math.max(0, here.offsetLeft - 24);
-
-  function wrap() {
-    var h = half();
-    if (viewport.scrollLeft >= h) viewport.scrollLeft -= h;
-    else if (viewport.scrollLeft <= 0) viewport.scrollLeft += h;
-  }
-
-  function tick(now) {
-    if (!last) last = now;
-    var dt = Math.min(64, now - last);
-    last = now;
-    if (!paused && !hovering && !dragging && document.visibilityState === 'visible') {
-      carry += dt * speed;
-      var whole = Math.floor(carry);
-      if (whole >= 1) { viewport.scrollLeft += whole; carry -= whole; wrap(); }
+    var leaving = panels[index];
+    if (next !== index && leaving) {
+      leaving.classList.add('is-leaving');
+      setTimeout(function () { leaving.classList.remove('is-leaving'); }, 650);
     }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
+    index = next;
 
-  function setPaused(value) {
-    paused = value;
-    play.setAttribute('aria-pressed', value ? 'true' : 'false');
-    play.setAttribute('aria-label', value ? 'Play the carousel' : 'Pause the carousel');
-  }
-  setPaused(paused);
+    tabs.forEach(function (tab, n) {
+      var on = n === index;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[n].classList.toggle('is-active', on);
+      if (on) panels[n].removeAttribute('aria-hidden'); else panels[n].setAttribute('aria-hidden', 'true');
+      var link = panels[n].querySelector('a');
+      if (link) link.tabIndex = on ? 0 : -1;
+    });
 
-  play.addEventListener('click', function () { setPaused(!paused); });
-  band.querySelector('[data-family-prev]').addEventListener('click', function () { wrap(); viewport.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }); });
-  band.querySelector('[data-family-next]').addEventListener('click', function () { wrap(); viewport.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }); });
+    band.style.setProperty('--fam-stage', tabs[index].getAttribute('data-color'));
 
-  viewport.addEventListener('mouseenter', function () { hovering = true; });
-  viewport.addEventListener('mouseleave', function () { hovering = false; last = 0; });
-  viewport.addEventListener('focusin', function () { hovering = true; });
-  viewport.addEventListener('focusout', function () { hovering = false; last = 0; });
-  viewport.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      wrap();
-      viewport.scrollBy({ left: event.key === 'ArrowRight' ? step() : -step(), behavior: reduced ? 'auto' : 'smooth' });
+    // Start the bar of the new tab from empty.
+    var bar = tabs[index].querySelector('.family-progress');
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = '';
+
+    if (options.focus) tabs[index].focus();
+    if (tablist.scrollWidth > tablist.clientWidth) {
+      var tab = tabs[index];
+      tablist.scrollTo({ left: tab.offsetLeft - (tablist.clientWidth - tab.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth' });
     }
-  });
-  viewport.addEventListener('scroll', function () { if (!dragging) wrap(); }, { passive: true });
+  }
 
-  // Drag with the mouse; touch scrolls natively (and pauses while the finger is down).
-  var startX = 0, startLeft = 0, moved = false;
-  viewport.addEventListener('pointerdown', function (event) {
-    if (event.pointerType !== 'mouse' || event.button !== 0) { hovering = true; return; }
-    dragging = true; moved = false; startX = event.clientX; startLeft = viewport.scrollLeft;
+  function setPlaying(on) {
+    band.classList.toggle('is-playing', on);
+    play.setAttribute('aria-pressed', on ? 'false' : 'true');
+    play.setAttribute('aria-label', on ? 'Pause' : 'Play');
+    stage.setAttribute('aria-live', on ? 'off' : 'polite');
+  }
+
+  tabs.forEach(function (tab, n) {
+    tab.addEventListener('click', function () { select(n); });
+    tab.querySelector('.family-progress').addEventListener('animationend', function () {
+      if (n === index && band.classList.contains('is-playing')) select(index + 1, { dir: 1 });
+    });
   });
-  window.addEventListener('pointermove', function (event) {
-    if (!dragging) return;
+
+  tablist.addEventListener('keydown', function (event) {
+    var moves = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    select(moves[event.key], { focus: true, dir: event.key === 'ArrowLeft' || event.key === 'Home' ? -1 : 1 });
+  });
+
+  band.querySelector('[data-family-prev]').addEventListener('click', function () { select(index - 1, { dir: -1 }); });
+  band.querySelector('[data-family-next]').addEventListener('click', function () { select(index + 1, { dir: 1 }); });
+  play.addEventListener('click', function () { setPlaying(!band.classList.contains('is-playing')); });
+
+  // A swipe on the stage goes to the next or the previous product, and is not a click on its link.
+  var startX = null, swiped = false;
+  stage.addEventListener('pointerdown', function (event) { startX = event.clientX; swiped = false; });
+  stage.addEventListener('pointerup', function (event) {
+    if (startX === null) return;
     var dx = event.clientX - startX;
-    if (Math.abs(dx) > 4) { moved = true; viewport.classList.add('is-dragging'); }
-    viewport.scrollLeft = startLeft - dx;
+    startX = null;
+    if (Math.abs(dx) > 48) { swiped = true; select(index + (dx < 0 ? 1 : -1), { dir: dx < 0 ? 1 : -1 }); }
   });
-  window.addEventListener('pointerup', function (event) {
-    if (event.pointerType !== 'mouse') { hovering = false; last = 0; }
-    if (!dragging) return;
-    dragging = false;
-    setTimeout(function () { viewport.classList.remove('is-dragging'); }, 0);
-    wrap();
-  });
-  viewport.addEventListener('click', function (event) { if (moved) { event.preventDefault(); moved = false; } }, true);
+  stage.addEventListener('click', function (event) { if (swiped) { event.preventDefault(); swiped = false; } }, true);
+
+  // The bar only fills while the band is on screen.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      band.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+    }, { threshold: 0.25 }).observe(band);
+  }
+
+  setPlaying(!reduced);
+  select(index, { force: true });
 })();

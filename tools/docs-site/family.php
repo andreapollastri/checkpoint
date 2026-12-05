@@ -39,42 +39,66 @@ function family_products(): array
 }
 
 /**
- * The family band of the footer: every product, a card each, scrolling by itself (paused on hover,
- * still with reduced motion), with arrows, drag and keyboard. `$current` is the site it is on.
+ * The family band of the footer: a dark stage that shows one product at a time in its own colours, and a row of
+ * tabs with every product. It moves on by itself (a bar fills under the selected tab; hovering, keyboard focus, the
+ * pause button, a hidden band or a preference for reduced motion stop it), and the arrows, the tabs, the keyboard
+ * and a swipe choose. `$current` is the site it is on: its product comes first on the stage.
  */
 function family_band(string $current): string
 {
+    $products = family_products();
+    $count = count($products);
     $logos = FAMILY_LOGOS;
-    $cards = '';
+    $active = 0;
 
-    foreach (family_products() as $product) {
-        $here = $product['id'] === $current;
-        $logo = 'data:image/svg+xml,'.rawurlencode($logos[$product['id']] ?? '');
-        $host = rtrim((string) preg_replace('#^https?://#', '', $product['url']), '/');
-
-        $cards .= '<li class="family-card'.($here ? ' is-here' : '').'" style="--fam:'.$product['color'].';--fam-tile:'.$product['tile'].'">'
-            .'<a href="'.htmlspecialchars($product['url'], ENT_QUOTES).'"'.($here ? ' aria-current="page"' : '').'>'
-            .'<span class="family-glow" aria-hidden="true"></span>'
-            .'<span class="family-top"><img class="family-logo" src="'.htmlspecialchars($logo, ENT_QUOTES).'" alt="" width="44" height="44" loading="lazy">'
-            .($here ? '<span class="family-here">You are here</span>' : '').'</span>'
-            .'<span class="family-name">'.htmlspecialchars($product['name']).'</span>'
-            .'<span class="family-tagline">'.htmlspecialchars($product['tagline']).'</span>'
-            .'<span class="family-url">'.htmlspecialchars($host).' <span aria-hidden="true">→</span></span>'
-            .'</a></li>';
+    foreach ($products as $i => $product) {
+        if ($product['id'] === $current) {
+            $active = $i;
+        }
     }
 
-    $count = count(family_products());
+    $e = fn (string $value): string => htmlspecialchars($value, ENT_QUOTES);
+    $tabs = '';
+    $panels = '';
 
-    return '<section class="family" aria-labelledby="family-title" data-family>'
+    foreach ($products as $i => $product) {
+        $id = $product['id'];
+        $on = $i === $active;
+        $here = $id === $current;
+        $logo = $e('data:image/svg+xml,'.rawurlencode($logos[$id] ?? ''));
+        $host = rtrim((string) preg_replace('#^https?://#', '', $product['url']), '/');
+        $colours = '--fam:'.$product['color'].';--fam-tile:'.$product['tile'];
+
+        $tabs .= '<button type="button" role="tab" class="family-tab'.($here ? ' is-here' : '').'" id="family-tab-'.$id.'" aria-controls="family-panel-'.$id.'"'
+            .' aria-selected="'.($on ? 'true' : 'false').'" tabindex="'.($on ? '0' : '-1').'" data-color="'.$e($product['color']).'" style="'.$colours.'">'
+            .'<img src="'.$logo.'" alt="" width="30" height="30" loading="lazy">'
+            .'<span>'.$e($product['name']).'</span>'
+            .'<i class="family-progress" aria-hidden="true"></i>'
+            .'</button>';
+
+        $panels .= '<div class="family-panel'.($on ? ' is-active' : '').'" role="tabpanel" id="family-panel-'.$id.'" aria-labelledby="family-tab-'.$id.'"'.($on ? '' : ' aria-hidden="true"').' style="'.$colours.'">'
+            .'<div class="family-copy">'
+            .'<p class="family-count">'.sprintf('%02d / %02d', $i + 1, $count).($here ? ' <span class="family-here">You are here</span>' : '').'</p>'
+            .'<p class="family-name">'.$e($product['name']).'</p>'
+            .'<p class="family-tagline">'.$e($product['tagline']).'</p>'
+            .'<a class="family-cta" href="'.$e($product['url']).'"'.($here ? ' aria-current="page"' : '').($on ? '' : ' tabindex="-1"').'>'.$e($host).' <span aria-hidden="true">→</span></a>'
+            .'</div>'
+            .'<div class="family-art" aria-hidden="true"><i></i><img src="'.$logo.'" alt="" width="96" height="96" loading="lazy"></div>'
+            .'</div>';
+    }
+
+    $arrow = fn (string $path): string => '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'.$path.'"/></svg>';
+
+    return '<section class="family" aria-labelledby="family-title" data-family style="--fam-stage:'.$products[$active]['color'].'">'
         .'<div class="family-head"><div>'
-        .'<p class="family-kicker"><span class="family-dots" aria-hidden="true">'.implode('', array_map(fn (array $p): string => '<i style="background:'.$p['color'].'"></i>', family_products())).'</span>The family · '.$count.' open-source projects</p>'
+        .'<p class="family-kicker"><span class="family-dots" aria-hidden="true">'.implode('', array_map(fn (array $p): string => '<i style="background:'.$p['color'].'"></i>', $products)).'</span>The family · '.$count.' open-source projects</p>'
         .'<h4 id="family-title">Tools for Laravel and PHP teams, made to work together.</h4>'
         .'</div><div class="family-controls">'
-        .'<button type="button" class="family-arrow" data-family-prev aria-label="Previous projects"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
-        .'<button type="button" class="family-arrow" data-family-play aria-label="Pause the carousel" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></button>'
-        .'<button type="button" class="family-arrow" data-family-next aria-label="Next projects"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+        .'<button type="button" class="family-arrow" data-family-prev aria-label="Previous project">'.$arrow('m15 18-6-6 6-6').'</button>'
+        .'<button type="button" class="family-arrow" data-family-play aria-label="Pause" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></button>'
+        .'<button type="button" class="family-arrow" data-family-next aria-label="Next project">'.$arrow('m9 18 6-6-6-6').'</button>'
         .'</div></div>'
-        .'<div class="family-viewport" tabindex="0" aria-label="The projects of the family — scroll sideways">'
-        .'<ul class="family-track" data-family-track>'.$cards.'</ul>'
-        .'</div></section>';
+        .'<div class="family-stage" data-family-stage aria-live="off">'.$panels.'</div>'
+        .'<div class="family-tabs" role="tablist" aria-label="The projects of the family">'.$tabs.'</div>'
+        .'</section>';
 }
