@@ -1,0 +1,92 @@
+[
+    {
+        "slug": "404.html",
+        "title": "Page not found",
+        "kicker": "Checkpoint",
+        "path": "/404.html"
+    },
+    {
+        "slug": "home",
+        "title": "Security audit. {One Artisan command.}",
+        "kicker": "A Laravel security scanner",
+        "path": "/"
+    },
+    {
+        "slug": "docs",
+        "title": "The checks",
+        "kicker": "Docs · Start",
+        "path": "/docs/"
+    },
+    {
+        "slug": "requirements",
+        "title": "Requirements",
+        "kicker": "Docs · Start",
+        "path": "/docs/requirements/"
+    },
+    {
+        "slug": "installation",
+        "title": "Installation",
+        "kicker": "Docs · Start",
+        "path": "/docs/installation/"
+    },
+    {
+        "slug": "companion-tools",
+        "title": "Companion tools",
+        "kicker": "Docs · Start",
+        "path": "/docs/companion-tools/"
+    },
+    {
+        "slug": "usage",
+        "title": "Usage",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/usage/"
+    },
+    {
+        "slug": "example-output",
+        "title": "Example output",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/example-output/"
+    },
+    {
+        "slug": "configuration",
+        "title": "Configuration",
+        "kicker": "Docs · Scanning",
+        "path": "/docs/configuration/"
+    },
+    {
+        "slug": "custom-checks",
+        "title": "Custom checks",
+        "kicker": "Docs · Extend and automate",
+        "path": "/docs/custom-checks/"
+    },
+    {
+        "slug": "ci",
+        "title": "CI/CD integration",
+        "kicker": "Docs · Extend and automate",
+        "path": "/docs/ci/"
+    },
+    {
+        "slug": "architecture",
+        "title": "Architecture",
+        "kicker": "Docs · Inside",
+        "path": "/docs/architecture/"
+    },
+    {
+        "slug": "security",
+        "title": "Security",
+        "kicker": "Docs · Inside",
+        "path": "/docs/security/"
+    },
+    {
+        "slug": "limitations",
+        "title": "Limitations",
+        "kicker": "Docs · Inside",
+        "path": "/docs/limitations/"
+    },
+    {
+        "slug": "changelog",
+        "title": "What’s new",
+        "kicker": "Docs · Inside",
+        "path": "/docs/changelog/"
+    }
+]

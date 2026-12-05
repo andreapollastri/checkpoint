@@ -1,0 +1,80 @@
+<?php
+
+/** The logos, as they are on each site (Cipi keeps its own look). */
+const FAMILY_LOGOS = [
+    'boogle' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.b{fill:#0a0a0a}.f{fill:#fff}.e{fill:#7c3aed}@media (prefers-color-scheme:dark){.b{fill:#fafafa}.f{fill:#0a0a0a}.e{fill:#a78bfa}}</style><rect class="b" width="32" height="32" rx="8"/><path class="f" d="M9 8h2v2H9zM21 8h2v2h-2zM11 10h2v2h-2zM19 10h2v2h-2zM9 12h14v2H9zM7 14h4v2H7zM13 14h6v2h-6zM21 14h4v2h-4zM5 16h22v2H5zM5 18h2v4H5zM9 18h14v2H9zM25 18h2v4h-2zM9 20h2v2H9zM21 20h2v2h-2zM11 22h4v2h-4zM17 22h4v2h-4z"/><path class="e" d="M11 14h2v2h-2zM19 14h2v2h-2z"/></svg>',
+    'checkin' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Checkin"><rect width="32" height="32" rx="7" fill="#1f0a16"/><path d="M10 14.2v-3.1a5.4 5.4 0 0 1 10.8 0v3.1" fill="none" stroke="#ec4899" stroke-width="2.6" stroke-linecap="round"/><rect x="5.8" y="13" width="19.2" height="14" rx="4.2" fill="#ec4899"/><circle cx="12.1" cy="18.6" r="1.35" fill="#1f0a16"/><circle cx="18.7" cy="18.6" r="1.35" fill="#1f0a16"/><circle cx="9.7" cy="21.3" r="1.05" fill="#f9a8d4"/><circle cx="21" cy="21.3" r="1.05" fill="#f9a8d4"/><path d="M13 21.4q2.4 2.3 4.8 0" fill="none" stroke="#1f0a16" stroke-width="1.4" stroke-linecap="round"/><circle cx="25.9" cy="25.9" r="4.3" fill="#fbcfe8" stroke="#1f0a16" stroke-width="1.3"/><path d="M24 26l1.25 1.25 2.4-2.6" fill="none" stroke="#1f0a16" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'checkpoint' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Checkpoint"><rect width="32" height="32" rx="7" fill="#14181f"/><rect x="5" y="6" width="3.5" height="20" rx="1" fill="#c41e3a"/><path fill="#f7f8fa" d="M12.2 16.2 17.1 21l7.7-10.4-2.1-1.55-5.55 7.5-2.85-2.85z"/><rect x="5" y="14.5" width="22" height="1.2" fill="#c41e3a" opacity=".35"/></svg>',
+    'cipi' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Cipi"><rect width="32" height="32" rx="7" fill="#F2F4F1"/><rect x=".5" y=".5" width="31" height="31" rx="6.5" fill="none" stroke="#11140f" stroke-opacity=".12"/><text x="16" y="20.5" text-anchor="middle" font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif" font-size="11.5" font-weight="800" letter-spacing="-.4" fill="#11140f">cipi</text></svg>',
+    'conn' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="7" fill="#0B1F1C"/><path d="M9 10.5 L16.5 16 L9 21.5" stroke="#2DD4A0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="18.5" y1="21.5" x2="24" y2="21.5" stroke="#2DD4A0" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    'hackly' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Hackly"><rect width="32" height="32" rx="7" fill="#151820"/><circle cx="16" cy="16" r="10" fill="none" stroke="#c026d3" stroke-width="1.2" opacity=".35"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#c026d3" stroke-width="1.2" opacity=".55"/><circle cx="16" cy="16" r="3" fill="#c026d3"/><path d="M16 16 L16 5 A11 11 0 0 1 25.5 20.5 Z" fill="#c026d3" opacity=".28"/><path d="M16 4v3M16 25v3M4 16h3M25 16h3" stroke="#f4f6f9" stroke-width="1.4" stroke-linecap="round"/></svg>',
+    'indiestats' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0C1929"/><path d="M7.5 21.5 L12.5 14.5 L17 18.5 L24.5 9.5" stroke="#2DD4BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="24.5" cy="9.5" r="1.6" fill="#2DD4BF"/></svg>',
+    'johnny' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Johnny"><rect width="32" height="32" rx="7" fill="#12151c"/><g transform="translate(6.4 6.4) scale(.8)" fill="none" stroke="#fb923c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></g></svg>',
+    'larapilot' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="#0a0a0a"/><g fill="#fafaf7"><circle cx="16" cy="4.9" r="1.6"/><rect x="15.2" y="6" width="1.6" height="3.8" rx=".8"/><rect x="4.6" y="14.2" width="2.8" height="5.2" rx="1.2"/><rect x="24.6" y="14.2" width="2.8" height="5.2" rx="1.2"/><rect x="7.4" y="9.4" width="17.2" height="15.8" rx="3.6"/></g><g fill="#0a0a0a"><circle cx="12.7" cy="15.6" r="2"/><circle cx="19.3" cy="15.6" r="2"/><rect x="12.3" y="20.3" width="7.4" height="1.7" rx=".85"/></g></svg>',
+    'newsletter' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><style>.b{fill:#10161f}.f{fill:#fff}.e{fill:#3b82f6}@media (prefers-color-scheme:dark){.b{fill:#f2f5fa}.f{fill:#10161f}.e{fill:#1d6fd8}}</style><rect class="b" width="32" height="32" rx="8"/><path class="f" d="M7 10h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1z"/><path class="e" d="M6.3 10.5 16 18l9.7-7.5A1 1 0 0 0 25 10H7a1 1 0 0 0-.7.5z"/></svg>',
+    'studio' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Studio"><rect width="32" height="32" rx="7" fill="#111a08"/><g fill="#a3e635"><circle cx="10.5" cy="17.5" r="5.5"/><circle cx="17" cy="13" r="7"/><circle cx="23.5" cy="17.5" r="5"/><rect x="5" y="18.5" width="23.5" height="6.5" rx="3.25"/></g><g fill="#111a08"><circle cx="17" cy="9.2" r="1.1"/><rect x="16.4" y="10" width="1.2" height="2.2" rx=".6"/><rect x="9.9" y="15.2" width="1.8" height="3.2" rx=".8"/><rect x="22.3" y="15.2" width="1.8" height="3.2" rx=".8"/><rect x="11.8" y="12" width="10.4" height="9.2" rx="2.4"/></g><g fill="#a3e635"><circle cx="14.9" cy="15.6" r="1.25"/><circle cx="19.1" cy="15.6" r="1.25"/><rect x="14.6" y="18.4" width="4.8" height="1.15" rx=".575"/></g></svg>',
+];
+
+/**
+ * The family of products, for the footer of every docs site. One list, the same on every site:
+ * to add a product, add it here and copy this file to the other sites (tools/docs-site/family.php).
+ *
+ * @return list<array{id: string, name: string, url: string, color: string, tile: string, tagline: string}>
+ */
+function family_products(): array
+{
+    return [
+        ['id' => 'cipi', 'name' => 'Cipi', 'url' => 'https://cipi.sh/', 'color' => '#5b6b52', 'tile' => '#F2F4F1', 'tagline' => 'The self-hosted deploy platform for Laravel and PHP'],
+        ['id' => 'studio', 'name' => 'Studio', 'url' => 'https://studio.web.ap.it/', 'color' => '#a3e635', 'tile' => '#111a08', 'tagline' => 'Claude Code for your Laravel team, on your server'],
+        ['id' => 'larapilot', 'name' => 'Larapilot', 'url' => 'https://larapilot.web.ap.it/', 'color' => '#fde047', 'tile' => '#0a0a0a', 'tagline' => 'From an idea to tested code, spec-driven with AI'],
+        ['id' => 'hackly', 'name' => 'Hackly', 'url' => 'https://hackly.web.ap.it/', 'color' => '#d946ef', 'tile' => '#151820', 'tagline' => 'Scan your domains and code, triage, prove it'],
+        ['id' => 'checkpoint', 'name' => 'Checkpoint', 'url' => 'https://checkpoint.web.ap.it/', 'color' => '#c41e3a', 'tile' => '#14181f', 'tagline' => 'A Laravel security scanner in one Artisan command'],
+        ['id' => 'boogle', 'name' => 'Boogle', 'url' => 'https://boogle.web.ap.it/', 'color' => '#8b5cf6', 'tile' => '#0a0a0a', 'tagline' => 'Exceptions and uptime of your Laravel apps'],
+        ['id' => 'newsletter', 'name' => 'Newsletter', 'url' => 'https://newsletter.web.ap.it/', 'color' => '#3b82f6', 'tile' => '#10161f', 'tagline' => 'Email newsletters, automations and A/B tests'],
+        ['id' => 'johnny', 'name' => 'Johnny', 'url' => 'https://johnny.web.ap.it/', 'color' => '#fb923c', 'tile' => '#12151c', 'tagline' => 'S3-compatible storage on your own VPS'],
+        ['id' => 'indiestats', 'name' => 'IndieStats', 'url' => 'https://indiestats.web.ap.it/', 'color' => '#2dd4bf', 'tile' => '#0c1929', 'tagline' => 'Privacy-friendly web analytics, no cookies'],
+        ['id' => 'checkin', 'name' => 'Checkin', 'url' => 'https://checkin.web.ap.it/', 'color' => '#ec4899', 'tile' => '#1f0a16', 'tagline' => 'One account and single sign-on for every app'],
+        ['id' => 'conn', 'name' => 'Conn', 'url' => 'https://conn.web.ap.it/', 'color' => '#2dd4a0', 'tile' => '#0b1f1c', 'tagline' => 'SSH connections by alias, from one Bash script'],
+    ];
+}
+
+/**
+ * The family band of the footer: every product, a card each, scrolling by itself (paused on hover,
+ * still with reduced motion), with arrows, drag and keyboard. `$current` is the site it is on.
+ */
+function family_band(string $current): string
+{
+    $logos = FAMILY_LOGOS;
+    $cards = '';
+
+    foreach (family_products() as $product) {
+        $here = $product['id'] === $current;
+        $logo = 'data:image/svg+xml,'.rawurlencode($logos[$product['id']] ?? '');
+        $host = rtrim((string) preg_replace('#^https?://#', '', $product['url']), '/');
+
+        $cards .= '<li class="family-card'.($here ? ' is-here' : '').'" style="--fam:'.$product['color'].';--fam-tile:'.$product['tile'].'">'
+            .'<a href="'.htmlspecialchars($product['url'], ENT_QUOTES).'"'.($here ? ' aria-current="page"' : '').'>'
+            .'<span class="family-glow" aria-hidden="true"></span>'
+            .'<span class="family-top"><img class="family-logo" src="'.htmlspecialchars($logo, ENT_QUOTES).'" alt="" width="44" height="44" loading="lazy">'
+            .($here ? '<span class="family-here">You are here</span>' : '').'</span>'
+            .'<span class="family-name">'.htmlspecialchars($product['name']).'</span>'
+            .'<span class="family-tagline">'.htmlspecialchars($product['tagline']).'</span>'
+            .'<span class="family-url">'.htmlspecialchars($host).' <span aria-hidden="true">→</span></span>'
+            .'</a></li>';
+    }
+
+    $count = count(family_products());
+
+    return '<section class="family" aria-labelledby="family-title" data-family>'
+        .'<div class="family-head"><div>'
+        .'<p class="family-kicker"><span class="family-dots" aria-hidden="true">'.implode('', array_map(fn (array $p): string => '<i style="background:'.$p['color'].'"></i>', family_products())).'</span>The family · '.$count.' open-source projects</p>'
+        .'<h4 id="family-title">Tools for Laravel and PHP teams, made to work together.</h4>'
+        .'</div><div class="family-controls">'
+        .'<button type="button" class="family-arrow" data-family-prev aria-label="Previous projects"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
+        .'<button type="button" class="family-arrow" data-family-play aria-label="Pause the carousel" aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5z"/></svg></button>'
+        .'<button type="button" class="family-arrow" data-family-next aria-label="Next projects"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+        .'</div></div>'
+        .'<div class="family-viewport" tabindex="0" aria-label="The projects of the family — scroll sideways">'
+        .'<ul class="family-track" data-family-track>'.$cards.'</ul>'
+        .'</div></section>';
+}

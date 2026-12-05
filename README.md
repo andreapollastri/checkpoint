@@ -1,6 +1,6 @@
 # Checkpoint
 
-> A Laravel security scanner that audits your application for common vulnerabilities — from known CVEs to hardcoded secrets — via a single Artisan command.
+> A Laravel security scanner that audits your application for common vulnerabilities — from known CVEs to hardcoded secrets — via a single Artisan command. Documentation: **[checkpoint.web.ap.it](https://checkpoint.web.ap.it/)**.
 
 ```
 php artisan checkpoint:scan
@@ -509,6 +509,16 @@ php scripts/update-php-advisories.php
 ```
 
 It rebuilds the file from the php.net changelog and release feed. Between Checkpoint releases, the live lookup covers the gap.
+
+---
+
+## Limitations
+
+- Most app-level checks are **regex heuristics**: expect false positives and false negatives around indirection, query bindings and multi-line constructs. Suppress a reviewed finding by its fingerprint (see [Suppressing individual findings](#suppressing-individual-findings)).
+- The environment checks read the runtime configuration of the process running Artisan — not necessarily your production `.env`.
+- **PHP CVE Audit** and **PHP Configuration** judge the PHP binary running Artisan (the CLI). Run the scan on the server, or in the image you deploy, and list the web server's `php.ini` under `php_ini.files` when it differs.
+- The npm audit needs Node and a lockfile on the machine that runs the scan.
+- **Package Freshness** can fail a legitimate urgent security patch until you whitelist the package or lower the age window.
 
 ---
 
