@@ -1,0 +1,3 @@
+// Old anchors of the home page (checkpoint.web.ap.it/#…), and the page each one lives on now. Built by build.php from legacy.json.
+window.CHECKPOINT_LEGACY = {"coverage":"/docs/","install":"/docs/installation/","docs":"/docs/","doc-overview":"/docs/","doc-requirements":"/docs/requirements/","doc-installation":"/docs/installation/","doc-usage":"/docs/usage/","doc-configuration":"/docs/configuration/","doc-extending":"/docs/custom-checks/","doc-ci":"/docs/ci/","doc-exit-codes":"/docs/ci/#exit-codes","doc-companions":"/docs/companion-tools/","doc-checks":"/docs/","doc-limitations":"/docs/limitations/"};
+(function () { var h = location.hash.slice(1), to = h && window.CHECKPOINT_LEGACY[decodeURIComponent(h)]; if (to) location.replace(to); })();

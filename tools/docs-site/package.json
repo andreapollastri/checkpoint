@@ -1,0 +1,14 @@
+{
+    "name": "checkpoint-docs-site",
+    "private": true,
+    "type": "module",
+    "description": "The Node steps of checkpoint.web.ap.it: the icons (media.mjs), social cards (og.mjs). The pages are built by build.php.",
+    "scripts": {
+        "media": "node media.mjs",
+        "og": "node og.mjs"
+    },
+    "dependencies": {
+        "playwright-core": "^1.65.2",
+        "sharp": "^0.35.6"
+    }
+}

@@ -1,0 +1,36 @@
+# Checkpoint
+
+> Checkpoint is an open-source (MIT) security scanner for Laravel (andreapollastri/checkpoint): one Artisan command, php artisan checkpoint:scan, runs thirty-three checks — Composer and npm CVE audits, the PHP CVE audit, hardcoded secrets, .env and .gitignore, SQL injection, XSS, CSRF, SSRF, command injection, deserialization, weak crypto, insecure RNG, sessions and cookies, CORS, EOL versions, package freshness and suspicious vendor autoloads, outdated and abandoned packages, Composer configuration, XXE, php.ini and files exposed under public/ — and prints PASS, WARN or FAIL, or JSON for CI. Custom checks, suppressions with fingerprints, exclusions, exit codes for pipelines.
+
+Install: `composer require --dev andreapollastri/checkpoint`, then `php artisan checkpoint:scan`. Laravel 8–13, PHP 8.1–8.6. The whole documentation as one text file: https://checkpoint.web.ap.it/llms-full.txt
+
+## Start
+
+- [The checks](https://checkpoint.web.ap.it/docs/): Thirty-three checks in one pass: from known CVEs to hardcoded secrets, from Laravel config traps to the supply chain.
+- [Requirements](https://checkpoint.web.ap.it/docs/requirements/): PHP 8.1 – 8.6. ^8.1 is the package floor; newer Laravel versions may require a higher PHP, so your effective minimum is whatever your Laravel major demands…
+- [Installation](https://checkpoint.web.ap.it/docs/installation/): A dev dependency: Laravel discovers it, no provider to register.
+- [Companion tools](https://checkpoint.web.ap.it/docs/companion-tools/): Docker and Safe-Chain: the scan in the image you deploy, and a guard on every npm install.
+
+## Scanning
+
+- [Usage](https://checkpoint.web.ap.it/docs/usage/): Every check, some of them, JSON for pipelines, warnings that fail.
+- [Example output](https://checkpoint.web.ap.it/docs/example-output/): What a scan prints: PASS, WARN and FAIL, with the file and a fingerprint.
+- [Configuration](https://checkpoint.web.ap.it/docs/configuration/): Turn checks on and off, tune freshness and outdated packages, the PHP audit, php.ini files, suppressions and exclusions.
+
+## Extend and automate
+
+- [Custom checks](https://checkpoint.web.ap.it/docs/custom-checks/): Your own rules, registered next to the thirty-three.
+- [CI/CD integration](https://checkpoint.web.ap.it/docs/ci/): GitHub Actions, GitLab CI, Composer hooks, and the exit codes.
+
+## Inside
+
+- [Architecture](https://checkpoint.web.ap.it/docs/architecture/): How a scan runs, and where the PHP advisory database comes from.
+- [Security](https://checkpoint.web.ap.it/docs/security/): To report a vulnerability, see SECURITY.md. Do not open a public issue.
+- [Limitations](https://checkpoint.web.ap.it/docs/limitations/): What a static scanner can and cannot tell you.
+- [What’s new](https://checkpoint.web.ap.it/docs/changelog/): Every release, newest first.
+
+## Elsewhere
+
+- [Source and README](https://github.com/andreapollastri/checkpoint): Checkpoint on GitHub
+- [Packagist](https://packagist.org/packages/andreapollastri/checkpoint)
+- [Cipi](https://cipi.sh/): servers and deploys for Laravel
