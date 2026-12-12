@@ -67,15 +67,21 @@ function chrome(t, seg) {
     txt(seg.label, W - 36 - (n ? tw(n, FM(14, 700)) + 14 : 0), 41, FT(17, 700), K.ink, 'right', k);
   }
 }
+function wrapText(s, font, max) {
+  const words = String(s).split(' '), lines = [''];
+  for (const w of words) { const t = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + w : w; if (tw(t, font) > max && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; }
+  return lines;
+}
 function lowerThird(s, t0, t1, t) {
   if (!s) return;
   const k = clamp((t - t0) / .35) * clamp((t1 - t) / .3);
   if (k <= 0) return;
-  const font = FT(22, 700), w = Math.min(W - 160, tw(s, font) + 56), y = H - 52;
+  const font = FT(23, 700), lines = wrapText(s, font, W - 260), lh = 31;
+  const w = Math.max(...lines.map((l) => tw(l, font))) + 64, h = 22 + lines.length * lh, y = H - 26 - h;
   ctx.save(); ctx.globalAlpha *= k; ctx.translate(0, (1 - out3(clamp((t - t0) / .35))) * 14);
-  shadowBox(W / 2 - w / 2, y - 26, w, 52, 14, K.ink);
-  ctx.fillStyle = K.lime; rr(W / 2 - w / 2 + 16, y - 9, 6, 18, 3); ctx.fill();
-  txt(s, W / 2 - w / 2 + 34, y + 8, font, '#F2F6F3');
+  shadowBox(W / 2 - w / 2, y, w, h, 14, K.ink);
+  ctx.fillStyle = K.lime; rr(W / 2 - w / 2 + 18, y + 16, 6, h - 32, 3); ctx.fill();
+  lines.forEach((l, i) => txt(l, W / 2 - w / 2 + 38, y + 11 + lh * (i + .78), font, '#F2F6F3'));
   ctx.restore();
 }
 
@@ -190,13 +196,14 @@ function camAt(seg, t) {
   const shots = seg.shots;
   let i = shots.findIndex((s) => t < s.t1); if (i < 0) i = shots.length - 1;
   const s = shots[i], p = shots[i - 1] || s;
-  const k = ease(clamp((t - s.t0) / Math.min(.8, (s.t1 - s.t0) * .45)));
-  const cam = [lerp(p.cam[0], s.cam[0], k), lerp(p.cam[1], s.cam[1], k), lerp(p.cam[2], s.cam[2], k)];
+  const k = ease(clamp((t - s.t0) / Math.min(.9, (s.t1 - s.t0) * .45)));
+  const cut = s.img !== p.img;
+  const cam = cut ? s.cam : [lerp(p.cam[0], s.cam[0], k), lerp(p.cam[1], s.cam[1], k), lerp(p.cam[2], s.cam[2], k)];
   const ck = ease(clamp((t - s.t0) / Math.min(1.0, (s.t1 - s.t0) * .5)));
   const pc = p.cur || s.cur || [.5, .5], sc = s.cur || pc;
   const cur = [lerp(pc[0], sc[0], ck), lerp(pc[1], sc[1], ck) - Math.sin(ck * Math.PI) * .03];
   const clickAt = s.click ? s.t0 + Math.min(1.25, (s.t1 - s.t0) * .55) : null;
-  return { i, s, p, cam, cur, showCur: !!(s.cur || p.cur), clickAt, imgFade: s.img !== p.img ? clamp((t - s.t0) / .45) : 1 };
+  return { i, s, p, cam, pcam: p.cam, cur, showCur: !!(s.cur || p.cur), clickAt, imgFade: cut ? ease(clamp((t - s.t0) / .5)) : 1 };
 }
 function drawShot(img, cam, vx, vy, vw, vh, a) {
   const im = IMG[img]; if (!im || a <= 0) return null;
@@ -222,12 +229,23 @@ function drawPanel(seg, t) {
   ctx.save(); ctx.beginPath(); ctx.rect(vx, vy, vw, vh); ctx.clip();
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(vx, vy, vw, vh);
   let geo = null;
-  if (st.imgFade < 1) drawShot(st.p.img, st.cam, vx, vy, vw, vh, 1);
+  if (st.imgFade < 1) drawShot(st.p.img, st.pcam, vx, vy, vw, vh, 1);
   geo = drawShot(st.s.img, st.cam, vx, vy, vw, vh, st.imgFade);
   ctx.restore();
   // cursor, in image coordinates so it moves with the page
   if (geo && st.showCur) {
     const cx = geo.ox + st.cur[0] * geo.iw, cy = geo.oy + st.cur[1] * geo.ih;
+    if (st.s.spot) {
+      const a = .34 * clamp((t - st.s.t0 - .5) / .5) * clamp((st.s.t1 - t) / .4);
+      if (a > 0) {
+        ctx.save(); ctx.beginPath(); ctx.rect(vx, vy, vw, vh); ctx.clip();
+        const g = ctx.createRadialGradient(cx, cy, 70, cx, cy, 230);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,10,14,' + a + ')');
+        ctx.fillStyle = g; ctx.fillRect(vx, vy, vw, vh);
+        ctx.strokeStyle = RGB(K.lime, a * 2.2); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, 64, 0, 7); ctx.stroke();
+        ctx.restore();
+      }
+    }
     let press = 1;
     if (st.clickAt != null && t >= st.clickAt && t < st.clickAt + .6) {
       const k = (t - st.clickAt) / .6;
@@ -250,27 +268,42 @@ function drawPanel(seg, t) {
 function card(seg, t) {
   const lt = t - seg.t0;
   if (seg.kind === 'intro') {
-    pill(W / 2, 250, DEMO.kicker, { align: 'center', font: FM(15, 700), h: 32, fill: K.limeSoft, stroke: RGB(K.limeInk, .25), col: K.limeInk, a: clamp(lt / .4) });
+    pill(W / 2, 236, DEMO.kicker, { align: 'center', font: FM(15, 700), h: 32, fill: K.limeSoft, stroke: RGB(K.limeInk, .25), col: K.limeInk, a: clamp(lt / .4) });
     const a = clamp((lt - .2) / .5);
     ctx.save(); ctx.globalAlpha = a; ctx.translate(0, (1 - out3(a)) * 16);
-    txt(DEMO.title, W / 2, 345, FT(60, 800), K.ink, 'center');
+    txt(DEMO.title, W / 2, 330, FT(62, 800), K.ink, 'center');
     ctx.restore();
-    txt(DEMO.sub, W / 2, 400, FT(24, 500), K.muted, 'center', clamp((lt - .7) / .5));
-    DEMO.chapters.forEach((c, i) => {
-      const a2 = clamp((lt - 1.0 - i * .15) / .3);
-      const total = DEMO.chapters.reduce((s, cc) => s + tw(cc.short, FT(16, 700)) + 64, 0) - 12;
-      let xx = W / 2 - total / 2;
-      for (let j = 0; j < i; j++) xx += tw(DEMO.chapters[j].short, FT(16, 700)) + 64;
-      pill(xx, 480, `${i + 1}  ${DEMO.chapters[i].short}`, { font: FT(16, 700), a: a2, fill: K.card });
-    });
+    txt(DEMO.sub, W / 2, 386, FT(25, 500), K.muted, 'center', clamp((lt - .7) / .5));
+    const font = FT(17, 700), widths = DEMO.chapters.map((c, i) => tw(`${i + 1}  ${c.short}`, font) + 28), gap = 14;
+    let xx = W / 2 - (widths.reduce((a2, b2) => a2 + b2, 0) + gap * (widths.length - 1)) / 2;
+    DEMO.chapters.forEach((c, i) => { pill(xx, 466, `${i + 1}  ${c.short}`, { font, a: clamp((lt - 1.0 - i * .15) / .3), fill: K.card }); xx += widths[i] + gap; });
+  } else if (seg.kind === 'chapter') {
+    const a = clamp(lt / .3) * clamp((seg.t1 - t) / .3);
+    ctx.save(); ctx.globalAlpha = a;
+    txt(String(seg.n).padStart(2, '0'), W / 2, 300, FM(64, 700), K.lime, 'center');
+    const b2 = clamp((lt - .1) / .4);
+    ctx.translate(0, (1 - out3(b2)) * 14);
+    txt(seg.label, W / 2, 380, FT(54, 800), K.ink, 'center');
+    if (seg.sub) txt(seg.sub, W / 2, 430, FT(24, 500), K.muted, 'center', clamp((lt - .3) / .4));
+    ctx.restore();
+    // progress: one dot per chapter
+    const n = DEMO.nChapters;
+    for (let i = 0; i < n; i++) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = i < seg.n ? K.lime : K.rule; rr(W / 2 - n * 22 + i * 44 + 4, 486, 36, 6, 3); ctx.fill(); ctx.restore(); }
   } else {
     const a = clamp(lt / .5);
-    const nw = tw(THEME.name, FT(82, 800)), x0 = W / 2 - (nw + 92) / 2;
-    mark(x0, 222, 72, a);
-    txt(THEME.name, x0 + 92, 286, FT(82, 800), K.ink, 'left', a);
-    txt(DEMO.end || THEME.slogan, W / 2, 400, FT(40, 800), K.ink, 'center', clamp((lt - .4) / .5));
-    const a3 = clamp((lt - .9) / .5);
-    pill(W / 2, 470, DEMO.cta || THEME.domain, { align: 'center', font: FM(18, 700), h: 42, fill: K.lime, stroke: false, col: K.onLime || K.ink, a: a3 });
+    const nw = tw(THEME.name, FT(72, 800)), x0 = W / 2 - (nw + 84) / 2;
+    mark(x0, 150, 64, a);
+    txt(THEME.name, x0 + 84, 207, FT(72, 800), K.ink, 'left', a);
+    txt(DEMO.end || THEME.slogan, W / 2, 300, FT(40, 800), K.ink, 'center', clamp((lt - .3) / .5));
+    (DEMO.points || []).forEach((pt, i) => {
+      const k2 = clamp((lt - .7 - i * .2) / .4), y = 362 + i * 44;
+      ctx.save(); ctx.globalAlpha = k2;
+      ctx.strokeStyle = K.limeInk; ctx.lineWidth = 3.4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(W / 2 - 260, y - 6); ctx.lineTo(W / 2 - 250, y + 3); ctx.lineTo(W / 2 - 234, y - 13); ctx.stroke();
+      txt(pt, W / 2 - 220, y + 3, FT(23, 600), K.ink2 || K.ink, 'left');
+      ctx.restore();
+    });
+    const a3 = clamp((lt - 1.2) / .5), yy = 362 + (DEMO.points || []).length * 44 + 34;
+    pill(W / 2, yy, DEMO.cta || THEME.domain, { align: 'center', font: FM(18, 700), h: 44, fill: K.lime, stroke: false, col: K.onLime || '#FFFFFF', a: a3 });
   }
 }
 
@@ -282,6 +315,7 @@ function build(def) {
   TL.push({ kind: 'intro', t0: 0, t1: 3.6 }); t = 3.6;
   def.nChapters = def.chapters.length;
   def.chapters.forEach((c, n) => {
+    if (def.chapterCards !== false) { TL.push({ kind: 'chapter', n: n + 1, label: c.label, sub: c.sub, t0: t, t1: t + 1.8 }); t += 1.8; }
     if (c.term) {
       const plan = planTerm(c.term, t, c.speed || 1);
       const host = TERMS[c.term].title || (/^([^:]+@[^:]+)/.exec(TERMS[c.term].prompt || '') || [, 'Terminal'])[1];
@@ -290,12 +324,13 @@ function build(def) {
     } else if (c.clip) {
       const clip = CLIPS[c.clip];
       let tt = t + .3;
-      const shots = clip.shots.map((s) => { const d = (s.ms / 1000) * (c.speed || 1.25); const o = { ...s, cap: s.cap, t0: tt, t1: tt + d }; tt += d; return o; });
+      const src = c.pick ? c.pick.map((i) => clip.shots[i]) : clip.shots;
+      const shots = src.map((s, j) => { const cap = (c.caps && c.caps[j] != null) ? c.caps[j] : s.cap; const d = Math.max((s.ms / 1000) * (c.speed || 1.15), 1.2 + cap.length / 26); const o = { ...s, cap, spot: !!s.click || (c.spots || []).includes(j), t0: tt, t1: tt + d }; tt += d; return o; });
       TL.push({ kind: 'clip', n: n + 1, label: c.label, shots, t0: t, t1: tt + .6 });
       t = tt + .6;
     }
   });
-  TL.push({ kind: 'end', t0: t, t1: t + 4.2 }); t += 4.2;
+  TL.push({ kind: 'end', t0: t, t1: t + 5.2 }); t += 5.2;
   def.duration = t;
 }
 const XF = .4;
@@ -310,13 +345,13 @@ function renderFrame(n) {
   let i = TL.findIndex((s) => t < s.t1); if (i < 0) i = TL.length - 1;
   const seg = TL[i];
   bg();
-  if (seg.kind !== 'intro' && seg.kind !== 'end') chrome(t, seg);
+  if (seg.kind === 'clip' || seg.kind === 'term') chrome(t, seg);
   drawSeg(seg, t);
   const next = TL[i + 1];
   if (next && t > seg.t1 - XF) {
     const k = ease((t - (seg.t1 - XF)) / XF);
     const prev = ctx; ctx = sctx;
-    bg(); if (next.kind !== 'intro' && next.kind !== 'end') chrome(t, next); drawSeg(next, Math.max(t, next.t0));
+    bg(); if (next.kind === 'clip' || next.kind === 'term') chrome(t, next); drawSeg(next, Math.max(t, next.t0));
     ctx = prev;
     ctx.save(); ctx.globalAlpha = k; ctx.drawImage(scratch, 0, 0); ctx.restore();
   }
@@ -329,7 +364,8 @@ window.soundEvents = () => {
   TL.forEach((seg, i) => {
     if (i) at(seg.t0 - .1, ['whoosh', 640]);
     if (seg.kind === 'intro') { at(.3, ['pop', 640]); seg && DEMO.chapters.forEach((_, j) => at(1.0 + j * .15, ['pop', 400 + j * 120])); }
-    if (seg.kind === 'end') { at(seg.t0 + .1, ['pop', 560]); at(seg.t0 + .95, ['sparkle', 640]); }
+    if (seg.kind === 'end') { at(seg.t0 + .1, ['pop', 560]); (DEMO.points || []).forEach((_, j) => at(seg.t0 + .75 + j * .2, ['tick', 500])); at(seg.t0 + 1.3, ['sparkle', 640]); }
+    if (seg.kind === 'chapter') { at(seg.t0 + .05, ['pop', 640]); }
     if (seg.kind === 'term') {
       seg.plan.lines.forEach((l) => {
         if (l.kind === 'cmd') { for (let c = 0; c < l.c.length; c++) at(l.t + c / CPS, 'key'); at(l.t1 + .15, ['enter', 640]); }

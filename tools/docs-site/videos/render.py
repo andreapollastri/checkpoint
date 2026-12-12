@@ -77,6 +77,17 @@ async def soundtrack(pg, vid: str, meta: dict) -> None:
     print(f"{vid}: soundtrack ({music['style']}), {len(sound['events'])} frames with events")
 
 
+async def thumb(frame, vid: str, meta: dict) -> None:
+    """A small picture from the middle of the video ("thumb" seconds), for the cards and the playlist."""
+    if "thumb" not in meta[vid]:
+        return
+    d = await frame(round(meta[vid]["thumb"] * 30), .9)
+    path = os.path.join(OUT, f"{vid}-thumb.jpg")
+    open(path, "wb").write(base64.b64decode(d.split(",", 1)[1]))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", "scale=640:-2", "-q:v", "4", path + ".jpg"], check=True)
+    os.replace(path + ".jpg", path)
+
+
 async def render(pg, vid: str, meta: dict, stills: list[float] | None, audio_only: bool = False) -> None:
     await pg.goto(page_of(vid))
     await pg.wait_for_function("window.READY", timeout=60000)
@@ -88,6 +99,7 @@ async def render(pg, vid: str, meta: dict, stills: list[float] | None, audio_onl
     if POSTER_ONLY:
         d = await frame(round(meta[vid].get("poster", 4) * 30), .86)
         open(os.path.join(OUT, f"{vid}.jpg"), "wb").write(base64.b64decode(d.split(",", 1)[1]))
+        await thumb(frame, vid, meta)
         print(f"{vid}: poster")
         return
     if stills:
@@ -111,6 +123,7 @@ async def render(pg, vid: str, meta: dict, stills: list[float] | None, audio_onl
     os.replace(tmp, os.path.join(OUT, f"{vid}.mp4"))
     d = await frame(round(meta[vid].get("poster", 4) * 30), .86)
     open(os.path.join(OUT, f"{vid}.jpg"), "wb").write(base64.b64decode(d.split(",", 1)[1]))
+    await thumb(frame, vid, meta)
     meta[vid]["seconds"] = round(info["frames"] / 30, 1)
     print(f"{vid}: {info['frames']} frames in {time.time() - t0:.0f}s")
     await pg.goto(page_of(vid))

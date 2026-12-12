@@ -2,8 +2,8 @@
   "what-is-checkpoint": {
     "title": "What is Checkpoint?",
     "kind": "explainer",
-    "summary": "A security audit of your Laravel app in one Artisan command: CVEs, secrets, injections, supply-chain traps, and a gate for your pipeline.",
-    "transcript": "Meet Checkpoint, a security audit of your Laravel app in one Artisan command. The leak is usually in the repository, not in the firewall: a live key committed by mistake, APP_DEBUG left on, a raw query with a variable inside, a package published an hour ago. php artisan checkpoint:scan runs dozens of checks: known CVEs in Composer, npm and PHP, hardcoded secrets, SQL and command injection, XSS, CSRF and SSRF, weak cryptography and randomness, supply-chain traps, php.ini and the files under public/, and end-of-life versions. Every finding is a PASS, a WARN or a FAIL with a fingerprint, so a suppression stays quiet until the code changes. In GitHub Actions or GitLab CI it is a gate, not a report: a failed check stops the deploy. It waits a few days before trusting a fresh package, flags suspicious vendor autoloads, and runs locally: your code goes nowhere. Security audit, one Artisan command.",
+    "summary": "A live key in a pull request, and the pipeline that refuses to ship it: dozens of checks, supply-chain traps, nothing uploaded.",
+    "transcript": "Meet Checkpoint, a security audit of your Laravel app in one Artisan command. Friday at 17:42 a pull request adds payments with a live payment key in the code, one merge from production; it happens on every team. With Checkpoint in the pipeline, php artisan checkpoint:scan fails on the hardcoded secret and the deploy stops: the key never ships. It runs dozens of checks: known CVEs in Composer, npm and PHP, secrets, SQL and command injection, paths and SSRF, XSS, CSRF, CORS and cookies, php.ini and the files under public/, end-of-life PHP and Laravel. It catches supply-chain traps too: a package released hours ago is held back for a few days, and a vendor package that runs code on every request through autoload files is flagged. It reads your code where it already is, your laptop or your CI, and sends it nowhere. Security audit, one Artisan command.",
     "poster": 3.6,
     "music": {
       "style": "drive",
@@ -12,7 +12,8 @@
     "pages": [
       "/docs/"
     ],
-    "seconds": 45.2
+    "seconds": 52.6,
+    "thumb": 18.8
   },
   "demo-terminal": {
     "title": "Install, scan, gate the deploy",
@@ -26,8 +27,10 @@
       "seed": 97
     },
     "pages": [
-      "/docs/usage/"
+      "/docs/usage/",
+      "/docs/ci/"
     ],
-    "seconds": 36.2
+    "seconds": 42.6,
+    "thumb": 20
   }
 }

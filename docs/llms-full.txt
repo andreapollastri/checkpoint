@@ -51,13 +51,6 @@ supply-chain traps
 php.ini
 files under public/
 
-WatchCheckpoint, in a minute
-A hand-drawn explainer and the real commands in the terminal. Sound on.
-
-What is Checkpoint? A security audit of your Laravel app in one Artisan command: CVEs, secrets, injections, supply-chain traps, and a gate for your pipeline.
-
-Install, scan, gate the deploy The real commands: install it as a dev dependency, run the scan, and let a failed check stop the pipeline.
-
  Why
  The leak is usually in the repository,
 not in the firewall.
@@ -81,6 +74,11 @@ not in the firewall.
  The supply chain
 
  Packages released in the last days, vendor autoloads that run code, abandoned and outdated dependencies, a Composer config that lowers the guard.
+
+WatchCheckpoint, in a minute
+A hand-drawn explainer, then the real commands in a terminal. Sound on.
+
+What is Checkpoint? A live key in a pull request, and the pipeline that refuses to ship it: dozens of checks, supply-chain traps, nothing uploaded.
 
  01 — Thirty-three checks
  From lockfile advisories to php.ini
@@ -275,8 +273,7 @@ URL: https://checkpoint.web.ap.it/docs/
 
 Thirty-three checks in one pass: from known CVEs to hardcoded secrets, from Laravel config traps to the supply chain.
 
-What is Checkpoint? A security audit of your Laravel app in one Artisan command: CVEs, secrets, injections, supply-chain traps, and a gate for your pipeline.
- Install itOne Composer command, as a dev dependency.
+Install itOne Composer command, as a dev dependency.
  Run a scanEvery check, some of them, or JSON for a pipeline.
  Tune itThresholds, suppressions, exclusions, the PHP audit.
  Gate deploysGitHub Actions, GitLab CI and the exit codes.
@@ -386,7 +383,6 @@ URL: https://checkpoint.web.ap.it/docs/usage/
 
 Every check, some of them, JSON for pipelines, warnings that fail.
 
-Install, scan, gate the deploy The real commands: install it as a dev dependency, run the scan, and let a failed check stop the pipeline.
 Run all checks
 
 Terminal

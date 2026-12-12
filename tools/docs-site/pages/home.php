@@ -65,7 +65,6 @@ return [
   </div>
 </section>
 
-<?= mk_videos(['Watch', 'Checkpoint, <span class="mark">in a minute</span>', 'A hand-drawn explainer and the real commands in the terminal. Sound on.'], 'what-is-checkpoint', ['demo-terminal']) ?>
 
 <section class="section section-alt">
   <div class="wrap">
@@ -93,6 +92,8 @@ return [
     </div>
   </div>
 </section>
+
+<?= mk_videos(['Watch', 'Checkpoint, <span class="mark">in a minute</span>', 'A hand-drawn explainer, then the real commands in a terminal. Sound on.'], ['what-is-checkpoint', 'demo-terminal']) ?>
 
 <section class="section">
   <div class="wrap">

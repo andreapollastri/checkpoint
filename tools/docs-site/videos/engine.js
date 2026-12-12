@@ -256,7 +256,7 @@ function chip(x, y, label, o = {}) {
   const pts = SH.rect(x0, y0, w, h, h / 2, 6);
   shape(pts, { fill: o.fill ?? C.limeSoft, p: o.p ?? 1, w: o.lw ?? 2.6, dx: 3, dy: 3 });
   text(label, x0 + (o.padX ?? 18) + (o.icon ? 22 : 0), y + (o.size || 20) * .36, { font, c: o.tc || C.ink, p: clamp(((o.p ?? 1) - .3) / .7) });
-  if (o.icon === 'check') check(x0 + 22, y, .55, { w: 4 });
+  if (o.icon === 'check' && (o.p ?? 1) > .35) check(x0 + 22, y, .55, { w: 4 });
   if (o.icon === 'dot') dot(x0 + 22, y, 6, o.dot || C.lime);
   return w;
 }
@@ -986,6 +986,78 @@ function flag(x, y, s = 1, o = {}) {
     const f = [[x, y - 50 * s], [x + 70 * s, y - 40 * s + wv], [x + 64 * s, y - 14 * s + wv], [x, y - 20 * s], [x, y - 50 * s]];
     fill(f, o.fill || C.lime); stroke(f, { w: 3 });
   });
+}
+
+
+/* a real screenshot in a hand-drawn window: o.img (preloaded), o.url, o.focus [fx, fy, zoom] reached as o.k goes 0 → 1
+   (the focus point slides to the centre of the window). Returns a function mapping image fractions to canvas points. */
+function screen(x, y, w, h, o = {}) {
+  const p = o.p ?? 1; if (p <= 0) return () => [0, 0];
+  const bar = o.bar ?? 34, im = IMG[o.img];
+  const k = E.inOut(clamp(o.k ?? 0)), f = o.focus || [.5, .5, 1];
+  const vx = x + 2, vy = y + bar, vw = w - 4, vh = h - bar - 2;
+  let map = () => [0, 0];
+  const kp = o.noPop ? 1 : E.back(clamp(p * 1.4));
+  pop(x + w / 2, y + h / 2, kp, () => {
+    const box = SH.rect(x, y, w, h, 14, 8);
+    fill(box, C.ink, { dx: 9, dy: 9, p: .12 });
+    fill(box, C.card, { dx: 0, dy: 0 });
+    if (im) {
+      const iw0 = vw, ih0 = iw0 * im.height / im.width;
+      const s = lerp(1, f[2], k), iw = iw0 * s, ih = ih0 * s;
+      const px = f[0] * iw, py = f[1] * ih;
+      const tx = lerp(vx + f[0] * iw0, vx + vw / 2, k), ty = lerp(vy + f[1] * ih0 - (o.scroll || 0) * Math.max(0, ih0 - vh), vy + vh / 2, k);
+      let ox = tx - px, oy = ty - py;
+      ox = Math.min(vx, Math.max(vx + vw - iw, ox)); oy = Math.min(vy, Math.max(vy + vh - ih, oy));
+      ctx.save(); ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, [0, 0, 12, 12]); ctx.clip();
+      ctx.drawImage(im, ox, oy, iw, ih);
+      if (o.dim) { ctx.fillStyle = 'rgba(0,0,0,' + (.32 * clamp(o.dim)) + ')'; ctx.fillRect(vx, vy, vw, vh); }
+      ctx.restore();
+      map = (fx, fy) => [ox + fx * iw, oy + fy * ih];
+    }
+    stroke([[x + 4, y + bar], [x + w - 4, y + bar]], { w: 3 });
+    for (let i = 0; i < 3; i++) dot(x + 20 + i * 17, y + bar / 2, 5, [C.red, C.amber, C.lime][i]);
+    if (o.url) {
+      const uw = Math.min(w * .6, measure(o.url, F.mono(14)) + 30), ux = x + w / 2 - uw / 2;
+      shape(SH.rect(ux, y + 7, uw, bar - 14, 8, 3), { fill: C.paper2, w: 1.8, dx: 0, dy: 0 });
+      text(o.url, x + w / 2, y + bar / 2 + 5, { font: F.mono(14), align: 'center', c: C.ink2 });
+    }
+    stroke(box, { w: 3.6 });
+  });
+  return map;
+}
+/* a marker ring drawn around something, like a pen on a printout */
+function ring(x, y, rx, ry, o = {}) {
+  const p = o.p ?? 1; if (p <= 0) return;
+  if (p < .3 && ctx === EV.ctx) ev('tick', 'ring' + Math.round(x) + ',' + Math.round(y), x);
+  stroke(SH.ellipse(x, y, rx, ry, -Math.PI * .7, Math.PI * 2.15, 70), { p, w: o.w ?? 5, c: o.c || C.red, amp: 2.2 });
+}
+/* a sticky note with handwriting, slightly rotated */
+function note(x, y, w, h, lines, o = {}) {
+  const p = o.p ?? 1; if (p <= 0) return;
+  pop(x + w / 2, y + h / 2, E.back(clamp(p * 1.4)), () => {
+    ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.rotate(o.rot ?? -.04); ctx.translate(-(x + w / 2), -(y + h / 2));
+    shape(SH.rect(x, y, w, h, 4, 3), { fill: o.fill || C.amberSoft, w: 2.6, dx: 5, dy: 5 });
+    (Array.isArray(lines) ? lines : [lines]).forEach((l, i) => text(l, x + 16, y + 40 + i * (o.lh || 34), { font: o.font || F.hand(o.size || 30), c: o.c || C.ink }));
+    ctx.restore();
+  });
+}
+/* a notification toast, like on a phone or a desktop */
+function toast(x, y, w, title, body, o = {}) {
+  const p = o.p ?? 1; if (p <= 0) return;
+  const h = o.h ?? 84;
+  ctx.save(); ctx.translate((1 - E.out(clamp(p))) * 60, 0); ctx.globalAlpha *= clamp(p * 2);
+  shape(SH.rect(x, y, w, h, 14, 5), { fill: o.fill || C.card, w: 2.8, dx: 6, dy: 6 });
+  if (o.icon) o.icon(x + 40, y + h / 2);
+  text(title, x + (o.icon ? 76 : 20), y + 34, { font: F.title(20, 800) });
+  text(body, x + (o.icon ? 76 : 20), y + 62, { font: o.bodyFont || F.title(17, 500), c: C.ink2 });
+  ctx.restore();
+  if (p > 0 && p < .2 && ctx === EV.ctx) ev('ring', 'toast' + title, x);
+}
+/* a big number that counts up from a to b while k goes 0 → 1 */
+function counter(xc, y, a, b, k, o = {}) {
+  const v = Math.round(lerp(a, b, E.out(clamp(k))));
+  text((o.pre || '') + v.toLocaleString('en') + (o.post || ''), xc, y, { font: o.font || F.title(o.size || 72, 800), align: o.align || 'center', c: o.c || C.ink, p: o.p ?? 1, mode: 'fade' });
 }
 
 /* ------------------------------------------------------------------ captions (lower third) */
