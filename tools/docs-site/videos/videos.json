@@ -1,0 +1,36 @@
+{
+  "what-is-checkpoint": {
+    "title": "What is Checkpoint?",
+    "kind": "explainer",
+    "summary": "A live key in a pull request, and the pipeline that refuses to ship it: dozens of checks, supply-chain traps, nothing uploaded.",
+    "transcript": "Meet Checkpoint, a security audit of your Laravel app in one Artisan command. Friday at 17:42 a pull request adds payments with a live payment key in the code, one merge from production; it happens on every team. With Checkpoint in the pipeline, php artisan checkpoint:scan fails on the hardcoded secret and the deploy stops: the key never ships. It runs dozens of checks: known CVEs in Composer, npm and PHP, secrets, SQL and command injection, paths and SSRF, XSS, CSRF, CORS and cookies, php.ini and the files under public/, end-of-life PHP and Laravel. It catches supply-chain traps too: a package released hours ago is held back for a few days, and a vendor package that runs code on every request through autoload files is flagged. It reads your code where it already is, your laptop or your CI, and sends it nowhere. Security audit, one Artisan command.",
+    "poster": 3.6,
+    "music": {
+      "style": "drive",
+      "seed": 89
+    },
+    "pages": [
+      "/docs/"
+    ],
+    "seconds": 52.6,
+    "thumb": 18.8
+  },
+  "demo-terminal": {
+    "title": "Install, scan, gate the deploy",
+    "kind": "demo",
+    "label": "Demo · Terminal",
+    "summary": "The real commands: install it as a dev dependency, run the scan, and let a failed check stop the pipeline.",
+    "transcript": "composer require --dev andreapollastri/checkpoint, auto-discovered; php artisan checkpoint:scan with its PASS, FAIL and WARN results, each finding with a fingerprint, and the summary that fails the scan; then php artisan checkpoint:github writes the workflow, a push fails on a hardcoded secret and nothing is deployed, and --json gives the summary to a machine.",
+    "poster": 3.0,
+    "music": {
+      "style": "calm",
+      "seed": 97
+    },
+    "pages": [
+      "/docs/usage/",
+      "/docs/ci/"
+    ],
+    "seconds": 42.6,
+    "thumb": 20
+  }
+}

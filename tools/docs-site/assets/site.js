@@ -564,3 +564,52 @@
   setPlaying(!reduced);
   select(index, { force: true });
 })();
+
+// ---- videos (helpers.php video_*): play with sound on request, one at a time; cards play in a dialog; the playlist swaps its stage
+(() => {
+  const stopOthers = (keep) => document.querySelectorAll('video').forEach(v => { if (v !== keep && !v.paused) v.pause(); });
+  const start = (el, v) => { el.classList.add('playing'); v.controls = true; v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  document.querySelectorAll('[data-xv]').forEach(el => {
+    const v = el.querySelector('video'), b = el.querySelector('.xv-play');
+    if (!v || !b) return;
+    b.addEventListener('click', () => start(el, v));
+    v.addEventListener('play', () => { el.classList.add('playing'); v.controls = true; stopOthers(v); });
+  });
+
+  document.querySelectorAll('[data-xv-playlist]').forEach(pl => {
+    const stage = pl.querySelector('.xv-stage'), v = stage.querySelector('video'), src = v.querySelector('source');
+    pl.querySelectorAll('[data-xv-pick]').forEach(btn => btn.addEventListener('click', () => {
+      pl.querySelectorAll('[data-xv-pick]').forEach(o => o.removeAttribute('aria-current'));
+      btn.setAttribute('aria-current', 'true');
+      v.pause(); v.poster = btn.dataset.poster; src.src = btn.dataset.src; v.load();
+      v.setAttribute('aria-label', btn.dataset.title + ': ' + btn.dataset.summary);
+      stage.querySelector('[data-xv-title]').textContent = btn.dataset.title;
+      stage.querySelector('[data-xv-summary]').textContent = btn.dataset.summary;
+      const m = stage.querySelector('.xv-meta'); if (m) m.textContent = btn.dataset.meta;
+      start(stage, v);
+      if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  });
+
+  let dlg = null;
+  const open = (btn) => {
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'xv-modal';
+      dlg.innerHTML = '<video playsinline controls></video><div class="xv-modal-bar"><b></b><span></span><button type="button">Close</button></div>';
+      document.body.appendChild(dlg);
+      dlg.querySelector('button').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => { const dv = dlg.querySelector('video'); dv.pause(); dv.removeAttribute('src'); dv.load(); });
+    }
+    const dv = dlg.querySelector('video');
+    dv.poster = btn.dataset.poster; dv.src = btn.dataset.src;
+    dv.setAttribute('aria-label', btn.dataset.title);
+    dlg.querySelector('b').textContent = btn.dataset.title;
+    dlg.querySelector('span').textContent = btn.dataset.meta;
+    stopOthers(dv);
+    dlg.showModal();
+    const p = dv.play(); if (p && p.catch) p.catch(() => {});
+  };
+  document.querySelectorAll('[data-xv-open]').forEach(btn => btn.addEventListener('click', () => open(btn)));
+})();

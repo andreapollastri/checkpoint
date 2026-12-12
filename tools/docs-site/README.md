@@ -36,3 +36,7 @@ reads, checks every link between the pages, and reports each one that leads nowh
 **Changing the docs means changing `README.md` or `CHANGELOG.md`** and building again; the version in the header is
 the newest release of the changelog. Keep the sections that become pages free of raw HTML blocks (`<details>`,
 `<table>`): the site does not draw them.
+
+## Videos
+
+The explainers and demos of the site (`docs/video/`) are rendered from `videos/`: see [videos/README.md](videos/README.md). The product sections of the home page (videos, security & GDPR, who it is for, works with) are the `mk_*()` helpers of `helpers.php`.

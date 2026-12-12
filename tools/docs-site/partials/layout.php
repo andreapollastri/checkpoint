@@ -40,6 +40,7 @@ $ld = [
         isset($page['faq']) ? ['@type' => 'FAQPage', 'mainEntity' => array_map(static fn (array $q): array => ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($q[1])]], $page['faq'])] : null,
     ])),
 ];
+$ld['@graph'] = array_merge($ld['@graph'], video_ld());
 ?>
 <!DOCTYPE html>
 <html lang="en">

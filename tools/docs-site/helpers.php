@@ -466,3 +466,217 @@ function json_ld(array $data): string
 {
     return '<script type="application/ld+json">'.json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG).'</script>';
 }
+
+/**
+ * The videos of videos/videos.json, rendered by videos/render.py into docs/video/: hand-drawn explainers
+ * ("kind": "explainer") and demos of the real panel or terminal ("kind": "demo"), each with its music and sound.
+ * A page never shows the same video twice, and never two big players in a row:
+ *
+ *   video_playlist(['a', 'b', 'c'])   the home page: one big player and the list of the others beside it
+ *   video_card('a')                   a compact card (poster, title, length) that plays in a dialog
+ *   video_cards(['a', 'b'])           a row of cards
+ *   explainer('a')                    one player with its title and summary under it
+ *   videos_for('/docs/x/')            the cards of the videos whose "pages" list this address (build.php)
+ *
+ * Every page that shows a video gets its schema.org VideoObject, transcript included (video_ld(), in the layout).
+ */
+function video_meta(?string $id = null): array
+{
+    static $all = null;
+    $all ??= json_decode((string) file_get_contents(__DIR__.'/videos/videos.json'), true, 512, JSON_THROW_ON_ERROR);
+
+    return $id === null ? $all : ($all[$id] ?? throw new RuntimeException("no video {$id} in videos/videos.json"));
+}
+
+function video_dur(float $s): string
+{
+    $s = (int) round($s);
+
+    return intdiv($s, 60).':'.str_pad((string) ($s % 60), 2, '0', STR_PAD_LEFT);
+}
+
+/** "Explainer" or the label of a demo ("Demo · Web panel"). */
+function video_kind(string $id): string
+{
+    $v = video_meta($id);
+
+    return ($v['kind'] ?? 'explainer') === 'demo' ? ($v['label'] ?? 'Demo') : 'Explainer';
+}
+
+/** The data a script needs to play a video anywhere: [data-*] attributes. */
+/** The small picture of a card: docs/video/<id>-thumb.jpg when there is one, else the poster. */
+function video_thumb(string $id): string
+{
+    return is_file(dirname(__DIR__, 2).'/docs/video/'.$id.'-thumb.jpg') ? media('/video/'.$id.'-thumb.jpg') : media('/video/'.$id.'.jpg');
+}
+
+function video_attrs(string $id): string
+{
+    $v = video_meta($id);
+    $GLOBALS['videos_used'][$id] = true;
+
+    return 'data-id="'.e($id).'" data-src="'.e(media('/video/'.$id.'.mp4')).'" data-poster="'.e(media('/video/'.$id.'.jpg')).'" data-title="'.e($v['title']).'" data-summary="'.e($v['summary']).'" data-meta="'.e(video_kind($id).' · '.video_dur((float) ($v['seconds'] ?? 0))).'"';
+}
+
+function video_player(string $id): string
+{
+    $v = video_meta($id);
+    $GLOBALS['videos_used'][$id] = true;
+    $dur = video_dur((float) ($v['seconds'] ?? 0));
+
+    return '<div class="xv-frame"><video playsinline preload="none" poster="'.media('/video/'.$id.'.jpg').'" width="1280" height="720" aria-label="'.e($v['title'].': '.$v['summary']).'">'
+        .'<source src="'.media('/video/'.$id.'.mp4').'" type="video/mp4"></video>'
+        .'<button type="button" class="xv-play" aria-label="Play with sound: '.e($v['title']).', '.$dur.'"><span class="xv-pl">'.icon('play').'</span><span class="xv-meta">'.e(video_kind($id)).' · '.$dur.'</span></button></div>';
+}
+
+function explainer(string $id, array $o = []): string
+{
+    $v = video_meta($id);
+    $cap = $o['caption'] ?? '<b>'.e($v['title']).'</b> '.e($v['summary']);
+
+    return '<figure class="xv'.(isset($o['class']) ? ' '.e($o['class']) : '').'" data-xv>'.video_player($id).'<figcaption>'.$cap.'</figcaption></figure>';
+}
+
+function video_card(string $id, string $class = ''): string
+{
+    $v = video_meta($id);
+
+    return '<button type="button" class="xv-card'.($class ? ' '.e($class) : '').'" data-xv-open '.video_attrs($id).' aria-label="Play the video with sound: '.e($v['title']).'">'
+        .'<span class="xv-thumb"><img src="'.video_thumb($id).'" alt="" loading="lazy" width="640" height="360"><i>'.icon('play').'</i><em>'.video_dur((float) ($v['seconds'] ?? 0)).'</em></span>'
+        .'<span class="xv-card-text"><small>'.e(video_kind($id)).'</small><b>'.e($v['title']).'</b><span>'.e($v['summary']).'</span></span></button>';
+}
+
+/** @param list<string> $ids */
+function video_cards(array $ids): string
+{
+    return $ids ? '<div class="xv-cards">'.implode('', array_map(static fn (string $id): string => video_card($id), $ids)).'</div>' : '';
+}
+
+/** @param list<string> $ids  the first one is on stage; the others wait in the list beside it */
+function video_playlist(array $ids): string
+{
+    $first = $ids[0];
+    if (count($ids) === 1) {
+        return '<div class="xv-solo">'.explainer($first).'</div>';
+    }
+    $list = '';
+    foreach ($ids as $i => $id) {
+        $v = video_meta($id);
+        $list .= '<li><button type="button" data-xv-pick '.video_attrs($id).($i === 0 ? ' aria-current="true"' : '').'>'
+            .'<span class="xv-thumb"><img src="'.video_thumb($id).'" alt="" loading="lazy" width="640" height="360"><em>'.video_dur((float) ($v['seconds'] ?? 0)).'</em></span>'
+            .'<span class="xv-card-text"><small>'.e(video_kind($id)).'</small><b>'.e($v['title']).'</b><span>'.e($v['summary']).'</span></span></button></li>';
+    }
+    $v = video_meta($first);
+
+    return '<div class="xv-playlist" data-xv-playlist><figure class="xv xv-stage" data-xv>'.video_player($first)
+        .'<figcaption><b data-xv-title>'.e($v['title']).'</b> <span data-xv-summary>'.e($v['summary']).'</span></figcaption></figure>'
+        .'<ol class="xv-list" aria-label="Videos">'.$list.'</ol></div>';
+}
+
+function video_lib(string $kind = ''): string
+{
+    $ids = array_values(array_filter(array_keys(video_meta()), static fn (string $id): bool => $kind === '' || (video_meta($id)['kind'] ?? 'explainer') === $kind));
+
+    return video_cards($ids);
+}
+
+/** schema.org VideoObject for every video the current page shows; resets the list for the next page. */
+function video_ld(): array
+{
+    $out = [];
+    foreach (array_keys($GLOBALS['videos_used'] ?? []) as $id) {
+        $v = video_meta($id);
+        $s = (int) round((float) ($v['seconds'] ?? 0));
+        $out[] = ['@type' => 'VideoObject', '@id' => SITE.'/video/'.$id.'.mp4#video', 'name' => $v['title'], 'description' => $v['summary'],
+            'thumbnailUrl' => SITE.'/video/'.$id.'.jpg', 'contentUrl' => SITE.'/video/'.$id.'.mp4', 'uploadDate' => $v['uploaded'] ?? '2026-12-12',
+            'duration' => 'PT'.intdiv($s, 60).'M'.($s % 60).'S', 'inLanguage' => 'en', 'transcript' => $v['transcript'], 'isFamilyFriendly' => true];
+    }
+    $GLOBALS['videos_used'] = [];
+
+    return $out;
+}
+
+/** The videos whose "pages" in videos.json list this address, as compact cards at the top of its content (build.php). */
+function videos_for(string $path): string
+{
+    $ids = array_keys(array_filter(video_meta(), static fn (array $v): bool => in_array($path, $v['pages'] ?? [], true)));
+
+    return video_cards($ids);
+}
+
+/*
+ * The product sections of the home page (pages/home.php), the same on every site of the family:
+ *   mk_videos($head, $ids)        the videos: one player and the list beside it
+ *   mk_trust($head, $pillars, $video)   ownership, GDPR, security: three cards and the card of a video
+ *   mk_audiences($head, $cards)   who it is for: developers, agencies, hosting providers, sysadmins
+ *   mk_family($head, $cards)      the products it connects to (Cipi, Studio…), only where a connector exists
+ */
+function mk_icon(string $name): string
+{
+    $p = [
+        'shield' => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+        'lock' => '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        'server' => '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/>',
+        'scale' => '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+        'code' => '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
+        'building' => '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+        'cloud' => '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+        'terminal' => '<path d="m4 17 6-6-6-6M12 19h8"/>',
+        'users' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+        'plug' => '<path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+        'check' => '<path d="M20 6 9 17l-5-5"/>',
+        'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    ][$name] ?? '';
+
+    return '<svg class="mk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$p.'</svg>';
+}
+
+function mk_head(array $h): string
+{
+    return '<div class="section-head reveal"><span class="eyebrow">'.e($h[0]).'</span><h2>'.$h[1].'</h2>'.(isset($h[2]) ? '<p>'.$h[2].'</p>' : '').'</div>';
+}
+
+function mk_ticks(array $items): string
+{
+    return '<ul class="mk-ticks">'.implode('', array_map(static fn (string $i): string => '<li>'.mk_icon('check').'<span>'.$i.'</span></li>', $items)).'</ul>';
+}
+
+/** @param list<string> $ids  the videos of the home page, the first one on stage; none of them shown again on the page */
+function mk_videos(array $head, array $ids, string $class = 'section'): string
+{
+    return '<section class="'.$class.'" id="videos"><div class="wrap">'.mk_head($head).'<div class="reveal">'.video_playlist($ids).'</div></div></section>';
+}
+
+/** @param list<array{0:string,1:string,2:string,3:list<string>}> $pillars  [icon, title, text, ticks] */
+function mk_trust(array $head, array $pillars, ?string $video = null, string $class = 'section section-alt'): string
+{
+    $cards = '';
+    foreach ($pillars as [$ic, $t, $p, $ticks]) {
+        $cards .= '<div class="card mk-card reveal">'.mk_icon($ic).'<h3>'.e($t).'</h3><p>'.$p.'</p>'.mk_ticks($ticks).'</div>';
+    }
+
+    return '<section class="'.$class.'" id="trust"><div class="wrap">'.mk_head($head).'<div class="trio mk-trio">'.$cards.'</div>'
+        .($video ? '<div class="xv-cards xv-cards-wide reveal">'.video_card($video).'</div>' : '').'</div></section>';
+}
+
+/** @param list<array{0:string,1:string,2:string,3:list<string>}> $cards  [icon, who, text, ticks] */
+function mk_audiences(array $head, array $cards, string $class = 'section'): string
+{
+    $html = '';
+    foreach ($cards as [$ic, $t, $p, $ticks]) {
+        $html .= '<div class="card mk-aud reveal">'.mk_icon($ic).'<span class="mk-for">For</span><h3>'.e($t).'</h3><p>'.$p.'</p>'.mk_ticks($ticks).'</div>';
+    }
+
+    return '<section class="'.$class.'" id="for"><div class="wrap">'.mk_head($head).'<div class="mk-auds">'.$html.'</div></div></section>';
+}
+
+/** @param list<array{0:string,1:string,2:string,3:string}> $cards  [name, url, what it does with this product, link text] */
+function mk_family(array $head, array $cards, string $class = 'section section-alt'): string
+{
+    $html = '';
+    foreach ($cards as [$name, $url, $p, $link]) {
+        $html .= '<a class="card mk-fam reveal" href="'.e($url).'">'.mk_icon('plug').'<h3>'.e($name).'</h3><p>'.$p.'</p><span class="mk-more">'.e($link).' '.mk_icon('arrow').'</span></a>';
+    }
+
+    return '<section class="'.$class.'" id="works-with"><div class="wrap">'.mk_head($head).'<div class="mk-fams">'.$html.'</div></div></section>';
+}

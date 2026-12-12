@@ -1,0 +1,326 @@
+{
+ "install": {
+  "title": "my-app — install",
+  "prompt": "~/my-app $",
+  "script": [
+   {
+    "c": "composer require --dev andreapollastri/checkpoint"
+   },
+   {
+    "bar": "Installing andreapollastri/checkpoint",
+    "ms": 1400
+   },
+   {
+    "o": [
+     [
+      "  ✓ ",
+      "ok"
+     ],
+     [
+      "Package discovered: ",
+      "dim"
+     ],
+     [
+      "andreapollastri/checkpoint",
+      "hl"
+     ]
+    ],
+    "d": 300
+   },
+   {
+    "wait": 600
+   }
+  ]
+ },
+ "scan": {
+  "title": "my-app — checkpoint:scan",
+  "prompt": "~/my-app $",
+  "script": [
+   {
+    "c": "php artisan checkpoint:scan"
+   },
+   {
+    "o": [
+     [
+      "  Laravel Security Scanner — ",
+      "dim"
+     ],
+     [
+      "andreapollastri/checkpoint",
+      "hl"
+     ]
+    ],
+    "d": 300
+   },
+   {
+    "o": [
+     [
+      "  Scanning: /var/www/my-app",
+      "dim"
+     ]
+    ],
+    "d": 200
+   },
+   {
+    "bar": "Running every check",
+    "ms": 1800
+   },
+   {
+    "o": [
+     [
+      "  PASS ",
+      "ok"
+     ],
+     [
+      " Composer CVE Audit",
+      "hl"
+     ]
+    ],
+    "d": 300
+   },
+   {
+    "o": [
+     [
+      "        No known CVEs in Composer dependencies.",
+      "dim"
+     ]
+    ],
+    "d": 120
+   },
+   {
+    "o": [
+     [
+      "  FAIL ",
+      "err"
+     ],
+     [
+      " Hardcoded Secrets",
+      "hl"
+     ]
+    ],
+    "d": 400
+   },
+   {
+    "o": [
+     [
+      "    ✗ app/Services/PaymentService.php:14 — 'api_key' => 'sk_live_…' ",
+      "dim"
+     ],
+     [
+      "[a1b2c3d4e5f6]",
+      "key"
+     ]
+    ],
+    "d": 160
+   },
+   {
+    "o": [
+     [
+      "  FAIL ",
+      "err"
+     ],
+     [
+      " Path Traversal Risks",
+      "hl"
+     ]
+    ],
+    "d": 400
+   },
+   {
+    "o": [
+     [
+      "    ✗ DownloadController.php:24 — Storage::get($request->path) ",
+      "dim"
+     ],
+     [
+      "[7b6a5f4e3d2c]",
+      "key"
+     ]
+    ],
+    "d": 160
+   },
+   {
+    "o": [
+     [
+      "  WARN ",
+      "warn"
+     ],
+     [
+      " Environment Configuration",
+      "hl"
+     ]
+    ],
+    "d": 400
+   },
+   {
+    "o": [
+     [
+      "    ⚑ APP_DEBUG is true — stack traces exposed to end users. ",
+      "dim"
+     ],
+     [
+      "[5c4b3a2d1e0f]",
+      "key"
+     ]
+    ],
+    "d": 160
+   },
+   {
+    "o": [
+     [
+      "  WARN ",
+      "warn"
+     ],
+     [
+      " Package Freshness (Supply Chain)",
+      "hl"
+     ]
+    ],
+    "d": 400
+   },
+   {
+    "o": [
+     [
+      "    ⚑ acme/payments released 5h ago — under the 3-day window. ",
+      "dim"
+     ],
+     [
+      "[0f1e2d3c4b5a]",
+      "key"
+     ]
+    ],
+    "d": 160
+   },
+   {
+    "wait": 300
+   },
+   {
+    "o": [
+     [
+      "  Summary  ",
+      "dim"
+     ],
+     [
+      "27 passed",
+      "ok"
+     ],
+     [
+      "  4 warning(s)  ",
+      "warn"
+     ],
+     [
+      "2 failed",
+      "err"
+     ]
+    ],
+    "d": 400
+   },
+   {
+    "o": [
+     [
+      "  Scan result: FAIL",
+      "err"
+     ],
+     [
+      " — fix the issues above before deploying.",
+      "dim"
+     ]
+    ],
+    "d": 300
+   },
+   {
+    "wait": 1200
+   }
+  ]
+ },
+ "ci": {
+  "title": "my-app — ci",
+  "prompt": "~/my-app $",
+  "script": [
+   {
+    "c": "php artisan checkpoint:github"
+   },
+   {
+    "o": [
+     [
+      "    ✓ ",
+      "ok"
+     ],
+     [
+      "GitHub Actions workflow created at ",
+      "dim"
+     ],
+     [
+      ".github/workflows/checkpoint.yml",
+      "hl"
+     ]
+    ],
+    "d": 400
+   },
+   {
+    "c": "git push origin feature/payments"
+   },
+   {
+    "o": [
+     [
+      "  ✗ ",
+      "err"
+     ],
+     [
+      "checkpoint — Hardcoded Secrets (1 failed)",
+      "hl"
+     ]
+    ],
+    "d": 900
+   },
+   {
+    "o": [
+     [
+      "    the pipeline stops: nothing is deployed",
+      "dim"
+     ]
+    ],
+    "d": 200
+   },
+   {
+    "c": "php artisan checkpoint:scan --json | jq \".summary\""
+   },
+   {
+    "o": [
+     [
+      "{ ",
+      "dim"
+     ],
+     [
+      "\"passed\"",
+      "key"
+     ],
+     [
+      ": 32, ",
+      "dim"
+     ],
+     [
+      "\"warnings\"",
+      "key"
+     ],
+     [
+      ": 0, ",
+      "dim"
+     ],
+     [
+      "\"failed\"",
+      "key"
+     ],
+     [
+      ": 1 }",
+      "dim"
+     ]
+    ],
+    "d": 500
+   },
+   {
+    "wait": 1200
+   }
+  ]
+ }
+}
