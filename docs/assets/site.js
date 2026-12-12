@@ -564,3 +564,14 @@
   setPlaying(!reduced);
   select(index, { force: true });
 })();
+
+// ---- videos (explainer(), video_lib()): the poster is a button that plays with sound; one video plays at a time
+(() => {
+  const all = [...document.querySelectorAll('[data-xv]')];
+  all.forEach(el => {
+    const v = el.querySelector('video'), b = el.querySelector('.xv-play');
+    if (!v || !b) return;
+    b.addEventListener('click', () => { el.classList.add('playing'); v.controls = true; v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); v.focus({ preventScroll: true }); });
+    v.addEventListener('play', () => { el.classList.add('playing'); v.controls = true; all.forEach(o => { const ov = o.querySelector('video'); if (o !== el && ov && !ov.paused) ov.pause(); }); });
+  });
+})();

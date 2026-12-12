@@ -65,6 +65,8 @@ return [
   </div>
 </section>
 
+<?= mk_videos(['Watch', 'Checkpoint, <span class="mark">in a minute</span>', 'A hand-drawn explainer and the real commands in the terminal. Sound on.'], 'what-is-checkpoint', ['demo-terminal']) ?>
+
 <section class="section section-alt">
   <div class="wrap">
     <div class="section-head reveal">
@@ -192,6 +194,24 @@ return [
     </div>
   </div>
 </section>
+
+<?= mk_trust(['Security · ownership', 'An audit that never<br>leaves your machine.', 'Checkpoint is a dev dependency of your app: it reads your code where it already is — your laptop, your CI — and sends it nowhere.'], [
+    ['server', 'Your code stays put', 'No upload, no account, no SaaS dashboard: the report is in your terminal or your pipeline.', ['Runs locally and in your CI', 'JSON for your own tools', 'Open source, MIT licence']],
+    ['shield', 'Dozens of checks', 'From the lockfile to php.ini, the mistakes that do not need a clever attacker.', ['Composer, npm and PHP CVEs', 'Secrets, injections, XSS, CSRF, SSRF', 'Weak crypto, public/ exposure, end-of-life versions']],
+    ['lock', 'Supply chain, guarded', 'The attacks that arrive through a dependency, caught before they run.', ['Packages released in the last days flagged', 'Suspicious vendor autoloads flagged', 'Abandoned and outdated packages listed']],
+]) ?>
+
+<?= mk_audiences(['Built for', 'One command,<br>four ways to use it', 'Every Laravel app deserves a security audit before it ships.'], [
+    ['code', 'Developers', 'Catch the leaked key or the raw query before the reviewer, or the attacker, does.', ['php artisan checkpoint:scan', '--only and --skip for a quick look', 'Suppressions that expire when the code changes']],
+    ['building', 'Agencies', 'Audit every client app the same way, and hand over a report with the code.', ['The same gate on every repository', 'JSON reports to keep', 'Custom checks for your house rules']],
+    ['cloud', 'Hosting providers', 'Run it in the deploy pipeline of the apps you host, and stop the dangerous ones.', ['A failed check stops the deploy', 'Exit codes for any pipeline', 'No account, no licence to manage']],
+    ['server', 'Security & IT', 'Evidence that every release was checked, in every repository.', ['GitHub Actions and GitLab CI written for you', '--fail-on-warn for strict branches', 'Inside Hackly for continuous scanning']],
+]) ?>
+
+<?= mk_family(['Works with', 'Part of a family of tools<br>you host yourself', 'Checkpoint runs inside the scanners and the workflows of the family.'], [
+    ['Hackly', 'https://hackly.web.ap.it/', 'Hackly runs Checkpoint on every repository it scans, with a dozen other scanners, and keeps the findings on your server.', 'Hackly'],
+    ['Larapilot', 'https://larapilot.web.ap.it/docs/security/', 'Larapilot runs the Checkpoint audit in review and before ship, and decides the findings with you.', 'Larapilot'],
+]) ?>
 
 <section class="section" id="quickstart">
   <div class="wrap">

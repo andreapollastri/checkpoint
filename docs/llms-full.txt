@@ -51,6 +51,13 @@ supply-chain traps
 php.ini
 files under public/
 
+WatchCheckpoint, in a minute
+A hand-drawn explainer and the real commands in the terminal. Sound on.
+
+What is Checkpoint? A security audit of your Laravel app in one Artisan command: CVEs, secrets, injections, supply-chain traps, and a gate for your pipeline.
+
+Install, scan, gate the deploy The real commands: install it as a dev dependency, run the scan, and let a failed check stop the pipeline.
+
  Why
  The leak is usually in the repository,
 not in the firewall.
@@ -162,6 +169,66 @@ not in the firewall.
  LimitationsWhat a static scan cannot see
  What’s newEvery release, newest first
 
+Security · ownershipAn audit that never
+leaves your machine.
+Checkpoint is a dev dependency of your app: it reads your code where it already is — your laptop, your CI — and sends it nowhere.
+
+ Your code stays put
+No upload, no account, no SaaS dashboard: the report is in your terminal or your pipeline.
+ Runs locally and in your CI
+ JSON for your own tools
+ Open source, MIT licence
+
+ Dozens of checks
+From the lockfile to php.ini, the mistakes that do not need a clever attacker.
+ Composer, npm and PHP CVEs
+ Secrets, injections, XSS, CSRF, SSRF
+ Weak crypto, public/ exposure, end-of-life versions
+
+ Supply chain, guarded
+The attacks that arrive through a dependency, caught before they run.
+ Packages released in the last days flagged
+ Suspicious vendor autoloads flagged
+ Abandoned and outdated packages listed
+
+Built forOne command,
+four ways to use it
+Every Laravel app deserves a security audit before it ships.
+
+ ForDevelopers
+Catch the leaked key or the raw query before the reviewer, or the attacker, does.
+ php artisan checkpoint:scan
+ --only and --skip for a quick look
+ Suppressions that expire when the code changes
+
+ ForAgencies
+Audit every client app the same way, and hand over a report with the code.
+ The same gate on every repository
+ JSON reports to keep
+ Custom checks for your house rules
+
+ ForHosting providers
+Run it in the deploy pipeline of the apps you host, and stop the dangerous ones.
+ A failed check stops the deploy
+ Exit codes for any pipeline
+ No account, no licence to manage
+
+ ForSecurity & IT
+Evidence that every release was checked, in every repository.
+ GitHub Actions and GitLab CI written for you
+ --fail-on-warn for strict branches
+ Inside Hackly for continuous scanning
+
+Works withPart of a family of tools
+you host yourself
+Checkpoint runs inside the scanners and the workflows of the family.
+
+ Hackly
+Hackly runs Checkpoint on every repository it scans, with a dozen other scanners, and keeps the findings on your server.
+Hackly Larapilot
+Larapilot runs the Checkpoint audit in review and before ship, and decides the findings with you.
+Larapilot
+
  Quickstart
  Four steps, one minute
 
@@ -208,7 +275,8 @@ URL: https://checkpoint.web.ap.it/docs/
 
 Thirty-three checks in one pass: from known CVEs to hardcoded secrets, from Laravel config traps to the supply chain.
 
-Install itOne Composer command, as a dev dependency.
+What is Checkpoint? A security audit of your Laravel app in one Artisan command: CVEs, secrets, injections, supply-chain traps, and a gate for your pipeline.
+ Install itOne Composer command, as a dev dependency.
  Run a scanEvery check, some of them, or JSON for a pipeline.
  Tune itThresholds, suppressions, exclusions, the PHP audit.
  Gate deploysGitHub Actions, GitLab CI and the exit codes.
@@ -318,6 +386,7 @@ URL: https://checkpoint.web.ap.it/docs/usage/
 
 Every check, some of them, JSON for pipelines, warnings that fail.
 
+Install, scan, gate the deploy The real commands: install it as a dev dependency, run the scan, and let a failed check stop the pipeline.
 Run all checks
 
 Terminal

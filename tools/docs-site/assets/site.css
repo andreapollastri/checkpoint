@@ -802,3 +802,45 @@ figure.shot.phone figcaption { text-align: center; }
   .family-stage, .family-stage::before, .family-art::before, .family-art::after { animation: none; transition: none; }
   .family-copy > *, .family-art img, .family-tab, .family-tab img { transition: none; }
 }
+
+/* ---- videos: explainers and demos (helpers.php explainer(), video_lib()) ---- */
+.xv { margin: 28px 0; }
+.xv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(0, 0, 0, .35); }
+.xv-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.xv-play { position: absolute; inset: 0; display: grid; place-items: end start; border: 0; margin: 0; padding: 16px; cursor: pointer; font: inherit; color: #fff; background: rgba(0, 0, 0, 0); transition: background .2s ease; }
+.xv-play:hover { background: rgba(0, 0, 0, .06); }
+.xv-play .xv-pl { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: var(--ink); color: var(--bg); box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .55); transition: transform .2s ease; }
+.xv-play .xv-pl svg { width: 26px; height: 26px; margin-left: 4px; fill: currentColor; stroke: none; }
+.xv-play:hover .xv-pl, .xv-play:focus-visible .xv-pl { transform: scale(1.08); }
+.xv-play:focus-visible { outline: 3px solid var(--marker-line); outline-offset: -3px; }
+.xv-meta { position: absolute; right: 12px; bottom: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(10, 10, 12, .72); color: #fff; font: 500 .78rem/1 "Geist Mono", ui-monospace, monospace; }
+.xv.playing .xv-play { display: none; }
+.xv figcaption { margin-top: 10px; font-size: .92rem; color: var(--muted); line-height: 1.5; }
+.xv figcaption b { color: var(--ink); font-weight: 650; }
+.xv-lib { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px 26px; margin: 26px 0; }
+.xv-lib .xv { margin: 0; }
+.xv-lib .xv-play .xv-pl { width: 54px; height: 54px; }
+@media (max-width: 640px) { .xv-play .xv-pl { width: 52px; height: 52px; } }
+.xv-lib:has(> .xv:only-child) { max-width: 640px; margin-inline: auto; }
+
+/* ---- product sections of the home page (helpers.php mk_*) ---- */
+.mk-ic { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--bg-2); color: var(--ink); border: 1px solid var(--line); }
+.mk-main { max-width: 980px; margin: 0 auto 38px; }
+.mk-main .xv { margin: 0; }
+.mk-video { max-width: 900px; margin: 56px auto 0; }
+.mk-card h3, .mk-aud h3, .mk-fam h3 { margin: 16px 0 8px; font-size: 1.25rem; }
+.mk-card p, .mk-aud p, .mk-fam p { font-size: .98rem; line-height: 1.55; }
+.mk-ticks { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+.mk-ticks li { display: flex; gap: 9px; align-items: flex-start; font-size: .92rem; line-height: 1.45; color: var(--ink-2); }
+.mk-ticks .mk-ic { flex: none; width: 18px; height: 18px; padding: 0; margin-top: 2px; border: 0; background: none; color: var(--marker-line); }
+.mk-auds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.mk-aud { padding: 26px; }
+.mk-for { display: block; margin-top: 16px; font: 500 .76rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.mk-aud h3 { margin-top: 6px; }
+.mk-fams { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.mk-fam { padding: 26px; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
+.mk-fam:hover { border-color: var(--marker-line); transform: translateY(-2px); }
+.mk-fam .mk-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 600; font-size: .92rem; color: var(--ink); }
+.mk-fam .mk-more .mk-ic { width: 16px; height: 16px; padding: 0; border: 0; background: none; }
+@media (max-width: 1080px) { .mk-auds { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .mk-auds { grid-template-columns: 1fr; } }

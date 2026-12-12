@@ -67,6 +67,7 @@ foreach ($pages as $path => $page) {
     ob_start();
     ($page['body'])();
     $content = (string) ob_get_clean();
+    $content = videos_for($path).$content;
     [$content, $toc] = anchor_headings($content, ($page['layout'] ?? 'docs') === 'docs');
     $page['toc'] = $toc;
     $GLOBALS['page'] = $page;

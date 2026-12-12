@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Geist";font-weight:100 900;src:url(../assets/fonts/Geist.woff2)}
+@font-face{font-family:"Geist Mono";font-weight:100 900;src:url(../assets/fonts/GeistMono.woff2)}
+@font-face{font-family:"Caveat";font-weight:400 700;src:url(../assets/fonts/Caveat.woff2)}
+html,body{margin:0;background:#222}canvas{display:block}
+</style></head><body><canvas id="cv" width="1280" height="720"></canvas>
+<script src="theme.js"></script>
+<script src="demo.js"></script>
+<script>
+const name = new URLSearchParams(location.search).get('v');
+const s = document.createElement('script'); s.src = 'storyboards/' + name + '.js?' + Date.now(); document.body.appendChild(s);
+</script></body></html>

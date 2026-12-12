@@ -1,0 +1,33 @@
+{
+  "what-is-checkpoint": {
+    "title": "What is Checkpoint?",
+    "kind": "explainer",
+    "summary": "A security audit of your Laravel app in one Artisan command: CVEs, secrets, injections, supply-chain traps, and a gate for your pipeline.",
+    "transcript": "Meet Checkpoint, a security audit of your Laravel app in one Artisan command. The leak is usually in the repository, not in the firewall: a live key committed by mistake, APP_DEBUG left on, a raw query with a variable inside, a package published an hour ago. php artisan checkpoint:scan runs dozens of checks: known CVEs in Composer, npm and PHP, hardcoded secrets, SQL and command injection, XSS, CSRF and SSRF, weak cryptography and randomness, supply-chain traps, php.ini and the files under public/, and end-of-life versions. Every finding is a PASS, a WARN or a FAIL with a fingerprint, so a suppression stays quiet until the code changes. In GitHub Actions or GitLab CI it is a gate, not a report: a failed check stops the deploy. It waits a few days before trusting a fresh package, flags suspicious vendor autoloads, and runs locally: your code goes nowhere. Security audit, one Artisan command.",
+    "poster": 3.6,
+    "music": {
+      "style": "drive",
+      "seed": 89
+    },
+    "pages": [
+      "/docs/"
+    ],
+    "seconds": 45.2
+  },
+  "demo-terminal": {
+    "title": "Install, scan, gate the deploy",
+    "kind": "demo",
+    "label": "Demo · Terminal",
+    "summary": "The real commands: install it as a dev dependency, run the scan, and let a failed check stop the pipeline.",
+    "transcript": "composer require --dev andreapollastri/checkpoint, auto-discovered; php artisan checkpoint:scan with its PASS, FAIL and WARN results, each finding with a fingerprint, and the summary that fails the scan; then php artisan checkpoint:github writes the workflow, a push fails on a hardcoded secret and nothing is deployed, and --json gives the summary to a machine.",
+    "poster": 3.0,
+    "music": {
+      "style": "calm",
+      "seed": 97
+    },
+    "pages": [
+      "/docs/usage/"
+    ],
+    "seconds": 36.2
+  }
+}
