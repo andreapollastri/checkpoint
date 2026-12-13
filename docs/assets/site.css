@@ -771,7 +771,7 @@ figure.shot.phone figcaption { text-align: center; }
 .family-panel.is-active .family-art img { opacity: 1; transform: none; }
 
 /* The tabs: every product, the selected one in its colour, a bar that fills while the stage waits. */
-.family-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; margin-top: 12px; }
+.family-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; margin-top: 12px; }
 .family-tab { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card, transparent); color: var(--muted); font: inherit; font-size: .78rem; font-weight: 550; cursor: pointer; overflow: hidden; transition: border-color .3s, color .3s, background .3s, transform .3s; }
 .family-tab img { width: 30px; height: 30px; border-radius: 8px; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
 .family-tab:hover { color: var(--ink); border-color: color-mix(in srgb, var(--fam) 60%, var(--line)); transform: translateY(-2px); }
