@@ -31,7 +31,7 @@ function family_products(): array
     return [
         ['id' => 'cipi', 'name' => 'Cipi', 'url' => 'https://cipi.sh/', 'color' => '#5b6b52', 'tile' => '#F2F4F1', 'tagline' => 'The self-hosted deploy platform for Laravel and PHP'],
         ['id' => 'desktop', 'name' => 'Cipi Desktop', 'url' => 'https://desktop.cipi.sh/', 'color' => '#84cc16', 'tile' => '#0d1310', 'tagline' => 'Local PHP development on .test, for macOS and Linux'],
-        ['id' => 'larapilot', 'name' => 'Larapilot', 'url' => 'https://larapilot.web.ap.it/', 'color' => '#fde047', 'tile' => '#0a0a0a', 'tagline' => 'From an idea to tested code, spec-driven with AI'],
+        ['id' => 'larapilot', 'name' => 'Larapilot', 'url' => 'https://larapilot.web.ap.it/', 'color' => '#fde047', 'tile' => '#0a0a0a', 'tagline' => 'Spec-driven AI development for Laravel'],
         ['id' => 'partitura', 'name' => 'Partitura', 'url' => 'https://partitura.web.ap.it/', 'color' => '#8fd3ff', 'tile' => '#0a0a0a', 'tagline' => 'Spec-driven AI development for Symfony'],
         ['id' => 'studio', 'name' => 'Studio', 'url' => 'https://studio.web.ap.it/', 'color' => '#a3e635', 'tile' => '#111a08', 'tagline' => 'Your whole studio on one server'],
         ['id' => 'hub', 'name' => 'Hub', 'url' => 'https://hub.web.ap.it/', 'color' => '#818cf8', 'tile' => '#12122b', 'tagline' => 'A private Git platform for PHP teams'],
