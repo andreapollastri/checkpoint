@@ -151,7 +151,7 @@ $ld['@graph'] = array_merge($ld['@graph'], video_ld());
     <div class="footer-grid">
       <div>
         <a class="brand" href="/"><?= logo() ?><span>Checkpoint</span></a>
-        <p>Security audit of your Laravel app, in one Artisan command.<br>Open source, MIT. Made in Milan by <a href="https://web.ap.it">Andrea Pollastri</a>.</p>
+        <p>Security audit of your Laravel app, in one Artisan command.<br>Open source, MIT, made by <a href="https://web.ap.it/">Andrea Pollastri</a>.</p>
       </div>
       <div><h4>Start</h4><ul><li><a href="/docs/installation/">Installation</a></li><li><a href="/docs/usage/">Usage</a></li><li><a href="/docs/companion-tools/">Companion tools</a></li><li><a href="/docs/changelog/">What’s new</a></li></ul></div>
       <div><h4>Docs</h4><ul><li><a href="/docs/">The checks</a></li><li><a href="/docs/configuration/">Configuration</a></li><li><a href="/docs/custom-checks/">Custom checks</a></li><li><a href="/docs/ci/">CI/CD</a></li></ul></div>
