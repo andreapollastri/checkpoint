@@ -30,20 +30,20 @@ function family_products(): array
 {
     return [
         ['id' => 'cipi', 'name' => 'Cipi', 'url' => 'https://cipi.sh/', 'color' => '#5b6b52', 'tile' => '#F2F4F1', 'tagline' => 'The self-hosted deploy platform for Laravel and PHP'],
-        ['id' => 'desktop', 'name' => 'Cipi Desktop', 'url' => 'https://desktop.web.ap.it/', 'color' => '#84cc16', 'tile' => '#0d1310', 'tagline' => 'Local PHP development on .test, for macOS and Linux'],
-        ['id' => 'studio', 'name' => 'Studio', 'url' => 'https://studio.web.ap.it/', 'color' => '#a3e635', 'tile' => '#111a08', 'tagline' => 'Your whole studio on one server'],
-        ['id' => 'hub', 'name' => 'Hub', 'url' => 'https://hub.web.ap.it/', 'color' => '#818cf8', 'tile' => '#12122b', 'tagline' => 'A private Git platform for PHP teams'],
+        ['id' => 'desktop', 'name' => 'Cipi Desktop', 'url' => 'https://desktop.cipi.sh/', 'color' => '#84cc16', 'tile' => '#0d1310', 'tagline' => 'Local PHP development on .test, for macOS and Linux'],
         ['id' => 'larapilot', 'name' => 'Larapilot', 'url' => 'https://larapilot.web.ap.it/', 'color' => '#fde047', 'tile' => '#0a0a0a', 'tagline' => 'From an idea to tested code, spec-driven with AI'],
         ['id' => 'partitura', 'name' => 'Partitura', 'url' => 'https://partitura.web.ap.it/', 'color' => '#8fd3ff', 'tile' => '#0a0a0a', 'tagline' => 'Spec-driven AI development for Symfony'],
-        ['id' => 'hackly', 'name' => 'Hackly', 'url' => 'https://hackly.web.ap.it/', 'color' => '#d946ef', 'tile' => '#151820', 'tagline' => 'Scan your domains and code, triage, prove it'],
-        ['id' => 'checkpoint', 'name' => 'Checkpoint', 'url' => 'https://checkpoint.web.ap.it/', 'color' => '#c41e3a', 'tile' => '#14181f', 'tagline' => 'A Laravel security scanner in one Artisan command'],
-        ['id' => 'boogle', 'name' => 'Boogle', 'url' => 'https://boogle.web.ap.it/', 'color' => '#8b5cf6', 'tile' => '#0a0a0a', 'tagline' => 'Exceptions and uptime of your Laravel apps'],
-        ['id' => 'newsletter', 'name' => 'Newsletter', 'url' => 'https://newsletter.web.ap.it/', 'color' => '#3b82f6', 'tile' => '#10161f', 'tagline' => 'Email newsletters, automations and A/B tests'],
+        ['id' => 'studio', 'name' => 'Studio', 'url' => 'https://studio.web.ap.it/', 'color' => '#a3e635', 'tile' => '#111a08', 'tagline' => 'Your whole studio on one server'],
+        ['id' => 'hub', 'name' => 'Hub', 'url' => 'https://hub.web.ap.it/', 'color' => '#818cf8', 'tile' => '#12122b', 'tagline' => 'A private Git platform for PHP teams'],
         ['id' => 'johnny', 'name' => 'Johnny', 'url' => 'https://johnny.web.ap.it/', 'color' => '#fb923c', 'tile' => '#12151c', 'tagline' => 'S3-compatible storage on your own VPS'],
         ['id' => 'mario', 'name' => 'Mario', 'url' => 'https://mario.web.ap.it/', 'color' => '#f87171', 'tile' => '#1a1012', 'tagline' => 'Your own MariaDB server, with a panel and an API'],
-        ['id' => 'indiestats', 'name' => 'IndieStats', 'url' => 'https://indiestats.web.ap.it/', 'color' => '#2dd4bf', 'tile' => '#0c1929', 'tagline' => 'Privacy-friendly web analytics, no cookies'],
         ['id' => 'checkin', 'name' => 'Checkin', 'url' => 'https://checkin.web.ap.it/', 'color' => '#ec4899', 'tile' => '#1f0a16', 'tagline' => 'One account and single sign-on for every app'],
+        ['id' => 'checkpoint', 'name' => 'Checkpoint', 'url' => 'https://checkpoint.web.ap.it/', 'color' => '#c41e3a', 'tile' => '#14181f', 'tagline' => 'A Laravel security scanner in one Artisan command'],
+        ['id' => 'hackly', 'name' => 'Hackly', 'url' => 'https://hackly.web.ap.it/', 'color' => '#d946ef', 'tile' => '#151820', 'tagline' => 'Scan your domains and code, triage, prove it'],
+        ['id' => 'boogle', 'name' => 'Boogle', 'url' => 'https://boogle.web.ap.it/', 'color' => '#8b5cf6', 'tile' => '#0a0a0a', 'tagline' => 'Exceptions and uptime of your Laravel apps'],
         ['id' => 'conn', 'name' => 'Conn', 'url' => 'https://conn.web.ap.it/', 'color' => '#2dd4a0', 'tile' => '#0b1f1c', 'tagline' => 'SSH connections by alias, from one Bash script'],
+        ['id' => 'indiestats', 'name' => 'IndieStats', 'url' => 'https://indiestats.web.ap.it/', 'color' => '#2dd4bf', 'tile' => '#0c1929', 'tagline' => 'Privacy-friendly web analytics, no cookies'],
+        ['id' => 'newsletter', 'name' => 'Newsletter', 'url' => 'https://newsletter.web.ap.it/', 'color' => '#3b82f6', 'tile' => '#10161f', 'tagline' => 'Email newsletters, automations and A/B tests'],
         ['id' => 'misterdev', 'name' => 'Mister Dev', 'url' => 'https://misterdev.it/', 'color' => '#8eabc4', 'tile' => '#14202b', 'tagline' => 'Free tools, website checks and guides for developers'],
     ];
 }
